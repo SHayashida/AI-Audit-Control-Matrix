@@ -1,0 +1,40 @@
+{
+  "system_id": "SYS-IGA-001",
+  "system_name": "Meridian Assist",
+  "system_owner": "Product Manager, Internal AI Tools",
+  "business_owner": "Director of Enterprise Operations Enablement",
+  "description": "Internal generative AI assistant for drafting internal documents, summarizing company policies, answering process questions, and retrieving approved internal documents through a bounded RAG workflow.",
+  "lifecycle_state": "pilot_limited_rollout",
+  "use_case_category": "internal_employee_assistant_decision_support",
+  "deployment_context": "internal",
+  "intended_users": [
+    "Operations staff",
+    "Finance staff",
+    "Procurement staff",
+    "HR policy team",
+    "IT support staff"
+  ],
+  "authorized_access_scope": "Employees in approved business units via single sign-on; no contractor or external-user access in the current phase.",
+  "approval_status": "limited_rollout_approved_with_conditions",
+  "current_approval_scope": "Approved for named internal functions only; not approved for legal interpretation, disciplinary decisions, final approvals, or unmanaged retrieval expansion.",
+  "material_dependencies": [
+    "Hosted foundation model API",
+    "Internal retrieval index over approved policy and SOP repositories",
+    "Prompt and policy orchestration layer",
+    "Feedback and usage logging service"
+  ],
+  "risk_notes": [
+    "Employees may over-trust answers that sound authoritative but are unsupported by current policy.",
+    "Retrieval quality depends on source curation and document freshness.",
+    "Confidentiality risks increase if retrieval scope broadens without review."
+  ],
+  "review_triggers": [
+    "Expansion to a new business function",
+    "Addition of new connector or data source",
+    "Foundation model change",
+    "Sustained increase in policy-answer incidents"
+  ],
+  "user_boundary_artifact": "01-system-profile/user_use_and_escalation_note.md",
+  "retrieval_source_register_ref": "01-system-profile/retrieval_source_register.md",
+  "last_reviewed": "2026-05-10"
+}

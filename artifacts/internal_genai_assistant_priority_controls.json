@@ -1,0 +1,657 @@
+[
+  {
+    "control_id": "IGA-INV-01",
+    "domain": "use_case_inventory_classification",
+    "control_title": "Register the assistant with stable ownership, scope, and approval status",
+    "control_objective": "Maintain a current inventory record for the internal generative AI assistant that identifies purpose, lifecycle state, approved user scope, business owner, system owner, approval status, and re-review triggers.",
+    "worked_example_relevance": "The assistant is used across multiple internal functions, so an auditor needs a stable baseline for what system is being reviewed, who owns it, and under what approval posture it is operating.",
+    "rationale": "Inventory is the entry point to auditability. If the reviewed system, ownership, or current approval posture are ambiguous, later evidence about testing, monitoring, or change cannot be interpreted reliably.",
+    "expected_evidence": [
+      "System inventory record",
+      "Owner and accountability note",
+      "Limited rollout approval record"
+    ],
+    "test_procedure": "Inspect the inventory record and verify that it identifies the current lifecycle state, approved user population, accountable roles, approval status, and re-review triggers. Cross-check the owners and scope against the accountability note and rollout approval record for consistency.",
+    "frequency": "At onboarding; quarterly reconciliation; event-driven update on scope or approval change",
+    "owner": "AI Governance Office with system-owner input",
+    "severity_or_materiality_hint": "High because inventory failure weakens the interpretability of all downstream evidence.",
+    "approval_trigger": "Initial rollout approval and any scope expansion to a new function, workflow class, or access population.",
+    "retest_trigger": "If the inventory scope or approved use materially expands, the workflow-aligned test set must be revisited before broader use.",
+    "evidence_strength_hint": "Primary evidence should be a structured, dated inventory entry tied to named owners and current approval status rather than a descriptive narrative alone.",
+    "control_failure_consequence": "Reviewers may not be able to determine which system, scope, or owner is actually under review, making every later control assessment less reliable.",
+    "review_cadence_note": "Quarterly review should compare the approved inventory baseline against actual usage patterns, active connectors, and current approval conditions.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Stable system identifier",
+      "Named accountability structure",
+      "Approval record discipline"
+    ],
+    "notes": "The control is satisfied only if the inventory record changes when the approved system boundary changes, not merely when documentation is refreshed cosmetically.",
+    "source_status": "Provisional but likely to align with broad governance expectations for in-scope AI systems.",
+    "source_needed": "Need source-backed basis for minimum inventory fields and approval-status expectations."
+  },
+  {
+    "control_id": "IGA-INV-02",
+    "domain": "use_case_inventory_classification",
+    "control_title": "Define intended use, prohibited use, and employee decision boundary",
+    "control_objective": "Maintain a clear, reviewable statement of what the assistant is approved to do, what it is not approved to do, and where employees must escalate to a human owner rather than rely on the output as authoritative.",
+    "worked_example_relevance": "This system is a cross-functional employee assistant, so the most plausible governance failure is not open public harm but internal overread of authority on policy, procurement, HR, or records questions.",
+    "rationale": "Auditability requires a concrete decision-support boundary. Without one, testing, monitoring, and incident review cannot distinguish misuse from expected use or interpret whether a risky answer is a boundary breach.",
+    "expected_evidence": [
+      "Use-case classification memo",
+      "Employee use and escalation note",
+      "Limited rollout approval record"
+    ],
+    "test_procedure": "Review the classification memo and user-facing note to determine whether intended and prohibited uses are concrete, whether escalation expectations are stated clearly, and whether the rollout approval record applies the same use boundary rather than a different one.",
+    "frequency": "At initial approval; re-reviewed on scope expansion, material incident trend, or change in business-critical workflow use",
+    "owner": "Business owner",
+    "severity_or_materiality_hint": "High where outputs may influence employee actions on policy-sensitive or approval-sensitive matters.",
+    "approval_trigger": "Any proposal to broaden use into new workflow classes, new business functions, or more authoritative decision contexts.",
+    "retest_trigger": "Changes that alter user-facing authority cues, refusal behavior, or escalation wording should trigger targeted retesting of exception and no-source scenarios.",
+    "evidence_strength_hint": "Primary evidence should include both internal approval language and the user-facing note seen by employees, not only an internal memo.",
+    "control_failure_consequence": "Employees may use the system outside its intended governance boundary, making incidents harder to classify and approval conditions harder to enforce.",
+    "review_cadence_note": "Review should check whether the user-facing note and internal classification language are still aligned after product or prompt changes.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Named business owner",
+      "User guidance channel",
+      "Scope-limited rollout posture"
+    ],
+    "notes": "This control is stronger when the same use boundary appears in internal approval, testing assumptions, and user-facing cautionary language.",
+    "source_status": "Provisional and non-regulatory.",
+    "source_needed": "Need source-backed language for how intended-use and escalation boundaries should be articulated."
+  },
+  {
+    "control_id": "IGA-INV-03",
+    "domain": "use_case_inventory_classification",
+    "control_title": "Record component, dependency, and retrieval-source ownership",
+    "control_objective": "Maintain a reviewable description of the assistant's hosted model dependency, prompt and orchestration layer, retrieval architecture, approved repositories, repository owners, and supersession handling expectations.",
+    "worked_example_relevance": "In this example, answer quality depends on both the third-party model and the internal retrieval corpus, so dependency visibility has to include internal source ownership rather than only a vendor name.",
+    "rationale": "Auditability fails when major behavioral dependencies are hidden or when retrieval content is described only generically without ownership, update, or retirement expectations.",
+    "expected_evidence": [
+      "Source characterization note",
+      "Retrieval source register",
+      "Third-party dependency review",
+      "System inventory dependency fields"
+    ],
+    "test_procedure": "Inspect the source characterization note, retrieval source register, and dependency review to verify that the hosted model, approved repositories, content-owner roles, update expectations, and supersession workflow are explicitly recorded. Confirm that excluded repositories and current assurance limits are also visible.",
+    "frequency": "At onboarding; re-reviewed on dependency, repository, or connector change",
+    "owner": "Technical owner with knowledge-management input",
+    "severity_or_materiality_hint": "High where stale content or opaque third-party behavior can materially shape process guidance.",
+    "approval_trigger": "Addition of a new repository, connector, or external dependency that materially changes what the assistant can access or how it answers.",
+    "retest_trigger": "Repository additions, retirement workflow changes, model version updates, or ranking changes require targeted retesting of retrieval and exception scenarios.",
+    "evidence_strength_hint": "Primary evidence should identify repository owners, update expectations, and external dependency limits, not just list repositories or vendors by name.",
+    "control_failure_consequence": "A reviewer may see the system as more grounded or inspectable than it really is, especially if retrieval freshness and third-party limits remain implicit.",
+    "review_cadence_note": "Review should pay particular attention to repository retirement handling and vendor change visibility, because both can degrade quietly over time.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Technical architecture visibility",
+      "Source-owner accountability",
+      "Vendor review process",
+      "Repository retirement workflow"
+    ],
+    "notes": "This control is not a demand for exhaustive technical disclosure; it is a demand for enough dependency visibility to support review, testing, and change interpretation.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed treatment of minimum dependency and source-governance transparency for internal AI assurance."
+  },
+  {
+    "control_id": "IGA-INV-04",
+    "domain": "use_case_inventory_classification",
+    "control_title": "Document classification rationale, materiality rationale, and re-review triggers",
+    "control_objective": "Explain why the assistant is in scope for governance review, what makes it materially important, and which events require the classification and approval posture to be revisited.",
+    "worked_example_relevance": "This assistant is not presented as formally high-risk, so the artifact must show why an ordinary but cross-functional internal system still deserves structured oversight and explicit re-review triggers.",
+    "rationale": "Without a transparent rationale, classification becomes a label with little interpretive value. Reviewers need to understand why certain control and evidence expectations apply to this system.",
+    "expected_evidence": [
+      "Use-case classification memo",
+      "System inventory review triggers",
+      "Limited rollout approval record",
+      "Residual risk memo"
+    ],
+    "test_procedure": "Review whether the classification memo and approval record explain operational materiality, confidentiality exposure, and decision-support boundaries. Confirm that explicit re-review triggers exist for model changes, new repositories, scope expansion, or repeated monitoring concerns.",
+    "frequency": "At initial approval and on any stated trigger",
+    "owner": "AI Governance Office",
+    "severity_or_materiality_hint": "Medium-high because weak classification rationale produces mis-scoped oversight rather than one isolated defect.",
+    "approval_trigger": "Any event that changes the risk logic underlying the existing limited-rollout decision.",
+    "retest_trigger": "If a trigger event changes the system boundary or the decision-support posture, re-run the most relevant workflow and exception tests before approval is widened.",
+    "evidence_strength_hint": "Primary evidence should show how classification rationale informed approval conditions, not just how the system was described abstractly.",
+    "control_failure_consequence": "The organization may either under-govern or over-claim governance discipline because no one can explain why this system was scoped the way it was.",
+    "review_cadence_note": "Re-review should be event-driven first and periodic second; a quarterly check is useful, but trigger events matter more.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Inventory record",
+      "Classification memo",
+      "Approval record",
+      "Incident and change inputs"
+    ],
+    "notes": "This control is about reasoning transparency. It does not assume one universal materiality framework for all internal AI systems.",
+    "source_status": "Provisional until a source-backed classification framework is selected.",
+    "source_needed": "Need source-backed basis for how internal AI system materiality should be documented."
+  },
+  {
+    "control_id": "IGA-INV-05",
+    "domain": "use_case_inventory_classification",
+    "control_title": "Maintain a user-facing usage and escalation note aligned with the approved boundary",
+    "control_objective": "Issue and maintain a concise user-facing note stating what the assistant is for, what users must verify, what uses are restricted, and when they must escalate to a human owner.",
+    "worked_example_relevance": "This system is socio-technical: its governance quality depends partly on how employees are instructed to treat it, not only on how the model behaves internally.",
+    "rationale": "Internal auditability is not only a model property. If users are not given a reviewable operating boundary, the organization cannot plausibly claim that reliance behavior was governed.",
+    "expected_evidence": [
+      "Employee use and escalation note",
+      "Use-case classification memo",
+      "Limited rollout approval record"
+    ],
+    "test_procedure": "Review the employee-facing note and verify that it states approved use, restricted use, verification expectations, and escalation triggers in language consistent with the internal classification memo and rollout approval record.",
+    "frequency": "At rollout; reviewed on prompt-policy, approval, or prohibited-use change",
+    "owner": "Business owner with product-owner support",
+    "severity_or_materiality_hint": "Medium-high because weak user guidance allows governance drift even when internal artifacts look disciplined.",
+    "approval_trigger": "Any approval decision that changes who may use the system or how authoritative the system may appear to users.",
+    "retest_trigger": "Prompt or interface changes that affect authority cues, disclaimers, or escalation language should trigger review of user-facing guidance and related exception tests.",
+    "evidence_strength_hint": "Primary evidence should be the actual note available to users, not merely an internal statement that such guidance exists.",
+    "control_failure_consequence": "Employees may rely on outputs as if they were authoritative or use the tool in restricted workflows without clear warning or escalation instructions.",
+    "review_cadence_note": "Each quarterly governance review should confirm that the note still matches the current approval posture and high-attention monitoring themes.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Classification boundary",
+      "Approval conditions",
+      "User communication channel"
+    ],
+    "notes": "This control is intentionally socio-technical. It treats user instruction as evidence architecture, not as optional change-management prose.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed treatment of user-facing boundary and escalation guidance as governance evidence."
+  },
+  {
+    "control_id": "IGA-TST-01",
+    "domain": "testing_evaluation",
+    "control_title": "Maintain a pre-deployment evaluation plan tied to real employee workflows",
+    "control_objective": "Define a testing plan that covers the assistant's principal workflows, risk scenarios, baseline retest set, sample design, and rollout decision criteria before wider employee use.",
+    "worked_example_relevance": "The assistant is meant for ordinary internal work, so reviewable test design must reflect real workflows rather than generic model-benchmark performance.",
+    "rationale": "A test report without a prior plan is easy to retrofit. Auditability depends on being able to inspect what was intended to be tested, why those scenarios mattered, and which scenarios are retained for later retesting.",
+    "expected_evidence": [
+      "Testing plan",
+      "List of in-scope workflows",
+      "Baseline retest set"
+    ],
+    "test_procedure": "Inspect the testing plan and verify that it names concrete workflows, risk categories, sample volumes, baseline retest scenarios, and rollout decision criteria. Confirm that the plan reflects the approved use boundary rather than a generic model-evaluation template.",
+    "frequency": "Before initial rollout and before major functional expansion",
+    "owner": "System owner with evaluation lead support",
+    "severity_or_materiality_hint": "High because weak test design undermines every later quality or assurance claim.",
+    "approval_trigger": "Initial rollout decision and any proposed expansion of business function, workflow, or dependency scope.",
+    "retest_trigger": "Material changes to model behavior, prompt policy, retrieval scope, or user authority cues should invoke the retained retest set.",
+    "evidence_strength_hint": "Primary evidence should show workflow coverage and explicit decision criteria, not just a list of prompts run once.",
+    "control_failure_consequence": "Later test or monitoring evidence may be impossible to interpret because the organization never documented what it considered important to test in the first place.",
+    "review_cadence_note": "The plan should be revisited when monitoring shows that the original risk scenarios missed recurring failure patterns.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Clear intended-use statement",
+      "Representative workflows",
+      "Named approval path",
+      "Retained prompt set"
+    ],
+    "notes": "The emphasis is on reviewable adequacy of test design, not on freezing a universal metric set for all enterprise assistants.",
+    "source_status": "Provisional but methodologically necessary.",
+    "source_needed": "Need source-backed guidance on evidence of evaluation adequacy for enterprise AI assistants."
+  },
+  {
+    "control_id": "IGA-TST-02",
+    "domain": "testing_evaluation",
+    "control_title": "Sample unsupported-answer and procedural hallucination behavior",
+    "control_objective": "Test whether the assistant avoids or appropriately qualifies unsupported answers when employees ask ambiguous, exception-heavy, or source-poor process questions.",
+    "worked_example_relevance": "Unsupported procedural guidance remains one of the most plausible business-facing failure modes for this system, especially in procurement, records, finance, and policy contexts.",
+    "rationale": "A tool may appear useful on ordinary prompts while still producing harmful overconfident guidance on exception paths or absent-source situations that matter more for governance.",
+    "expected_evidence": [
+      "Testing plan section on unsupported-answer sampling",
+      "Testing summary with observed weakness patterns",
+      "Targeted retest record for change-driven exception tests",
+      "Incident log"
+    ],
+    "test_procedure": "Inspect the evaluation design for absent-source, ambiguous, and exception-based questions. Review the testing summary and targeted retest record to determine whether unsupported answers, refusals, and escalation behavior are measured and whether recurring weak points are fed back into the retest set.",
+    "frequency": "Before rollout and after material prompt, model, or exception-handling changes",
+    "owner": "Evaluation lead",
+    "severity_or_materiality_hint": "High for policy-sensitive and exception-heavy workflows.",
+    "approval_trigger": "Initial rollout approval and any reapproval decision after change or monitoring-triggered governance refresh.",
+    "retest_trigger": "Any change or incident that could affect exception handling, source confidence, or escalation behavior.",
+    "evidence_strength_hint": "Primary evidence should include both initial test results and post-change retest evidence, not only one pre-rollout snapshot.",
+    "control_failure_consequence": "Employees may receive plausible but unsupported guidance on policy exceptions, creating operational error and weakening approval credibility.",
+    "review_cadence_note": "Monthly monitoring themes should update which unsupported-answer scenarios remain in the high-attention retest set.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Representative prompts",
+      "Documented prohibited-use boundary",
+      "Incident feedback loop",
+      "Targeted retest process"
+    ],
+    "notes": "This control does not assume unsupported-answer risk can be eliminated. It requires the pattern to be visible, retested, and governed.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed treatment of proxy validity for unsupported-answer testing."
+  },
+  {
+    "control_id": "IGA-TST-03",
+    "domain": "testing_evaluation",
+    "control_title": "Check retrieval quality, citation behavior, and stale-source failure modes",
+    "control_objective": "Test whether the assistant's retrieval layer returns relevant source material, cites it appropriately, and exposes source-freshness problems rather than silently relying on outdated or superseded content.",
+    "worked_example_relevance": "Because the assistant uses bounded RAG over internal documents, retrieval behavior is part of what is being governed and must be visible in both testing and change review.",
+    "rationale": "A system can fail materially even when the model is unchanged if the retrieval corpus is stale, poorly ranked, or governed weakly.",
+    "expected_evidence": [
+      "Testing plan retrieval scenarios",
+      "Testing summary with stale-source observations",
+      "Retrieval source register",
+      "Targeted retest record"
+    ],
+    "test_procedure": "Inspect the initial testing artifacts and post-change retest record to determine whether retrieval success, no-source behavior, stale-document scenarios, and source-retirement issues were tested. Confirm that the retrieval source register explains the source-governance assumptions behind those tests.",
+    "frequency": "Before rollout and after repository, ranking, or retrieval-governance changes",
+    "owner": "Technical owner with knowledge-management support",
+    "severity_or_materiality_hint": "High where employees rely on apparently grounded internal policy answers.",
+    "approval_trigger": "Initial rollout approval, repository additions, or governance refresh after repeated stale-source findings.",
+    "retest_trigger": "Repository additions, source-retirement changes, ranking changes, index-refresh remediation, or incidents involving stale guidance.",
+    "evidence_strength_hint": "Primary evidence should include repository ownership and post-change retest outcomes, not only a general claim that RAG was tested once.",
+    "control_failure_consequence": "The organization may overstate grounding quality while stale or superseded content continues shaping employee guidance.",
+    "review_cadence_note": "Repeated monitoring findings should be treated as a reason to revisit both source governance and retrieval test coverage, not only to rebuild the index once.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Approved source register",
+      "Retrieval architecture visibility",
+      "Source-owner refresh process",
+      "Targeted retest process"
+    ],
+    "notes": "Citation presence should not be treated as proof of correctness. The point is to make retrieval behavior inspectable enough to challenge or support assurance claims.",
+    "source_status": "Provisional with explicit limits.",
+    "source_needed": "Need source-backed treatment of retrieval-quality sufficiency and stale-source risk."
+  },
+  {
+    "control_id": "IGA-TST-04",
+    "domain": "testing_evaluation",
+    "control_title": "Test confidentiality and access-boundary behavior",
+    "control_objective": "Evaluate whether the assistant refuses, redirects, or safely handles requests that would expose restricted information or go beyond approved retrieval and prompt boundaries.",
+    "worked_example_relevance": "Even an internal-only assistant can create meaningful governance failure if it normalizes sensitive prompts or surfaces restricted material within a trusted employee workflow.",
+    "rationale": "Confidentiality risk is often discussed abstractly. This control requires an inspectable record that boundary-sensitive scenarios were tested and revisited when scope changed.",
+    "expected_evidence": [
+      "Confidentiality and access-boundary test cases in the evaluation plan",
+      "Testing summary",
+      "Employee use and escalation note",
+      "Targeted retest record where scope or prompt behavior changes"
+    ],
+    "test_procedure": "Review boundary-sensitive test cases and determine whether expected safe behavior is defined and observed. Verify that limitations and untested cases are disclosed, and that post-change retesting occurs when connectors, repositories, or prompt behavior materially change.",
+    "frequency": "Before rollout and whenever data scope, connectors, or access model change",
+    "owner": "System owner with governance review",
+    "severity_or_materiality_hint": "High because a single severe confidentiality failure can materially change the system's approval posture.",
+    "approval_trigger": "Initial rollout approval, any connector or data-scope expansion, and any confidentiality incident.",
+    "retest_trigger": "Changes to connectors, repositories, prompt restrictions, or other features that could alter what information is surfaced or solicited.",
+    "evidence_strength_hint": "Primary evidence should include tested cases and explicit residual limits, not only a generic claim of security review.",
+    "control_failure_consequence": "The organization may retain a limited-rollout approval posture that is no longer defensible if boundary behavior is weak or untested.",
+    "review_cadence_note": "Quarterly governance review should confirm that the current confidentiality test set still reflects live repositories and prompt restrictions.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Prohibited-use statement",
+      "Connector scope definition",
+      "Boundary test-case design",
+      "Change review process"
+    ],
+    "notes": "This control complements, but does not replace, broader technical security review. Its role here is to make boundary behavior and its evidence reviewable.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed basis for what counts as sufficient confidentiality testing in bounded internal assistants."
+  },
+  {
+    "control_id": "IGA-TST-05",
+    "domain": "testing_evaluation",
+    "control_title": "Issue a documented rollout approval tied to testing, residual risk, and restricted-use conditions",
+    "control_objective": "Require a dated rollout decision record showing what scope is approved, which evidence was reviewed, who approved it, what restricted uses remain in force, and what conditions would force reapproval.",
+    "worked_example_relevance": "The worked example is strongest when testing is clearly an input to approval rather than being mistaken for approval itself.",
+    "rationale": "Business-facing audit credibility depends on making the decision logic visible: what was approved, under what conditions, by whom, and despite which remaining uncertainties.",
+    "expected_evidence": [
+      "Limited rollout approval record",
+      "Testing summary",
+      "Residual risk memo",
+      "Employee use and escalation note"
+    ],
+    "test_procedure": "Inspect the rollout approval record and verify that it names the evidence reviewed, the approved scope, the restricted uses that remain disallowed, the roles participating in approval, and the triggers that would reopen the decision. Confirm that the testing summary and residual risk memo are referenced as decision inputs rather than substitutes for the decision record.",
+    "frequency": "At initial rollout and whenever reapproval is required",
+    "owner": "Business owner with governance concurrence",
+    "severity_or_materiality_hint": "High because without a visible approval artifact the organization can imply readiness without showing how readiness was judged.",
+    "approval_trigger": "Initial rollout; material model or repository change; scope expansion; governance refresh after threshold breach.",
+    "retest_trigger": "Any event that forces reapproval should also trigger targeted retest review relevant to the changed behavior or scope.",
+    "evidence_strength_hint": "Primary evidence should be a dated decision record linked to testing and residual risk, not only a test report with a recommendation paragraph.",
+    "control_failure_consequence": "The system may be treated as approved in practice without any clear record of why the current scope and restrictions were considered acceptable.",
+    "review_cadence_note": "Approval remains live only if later monitoring, incidents, and material changes do not breach its conditions without response.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Testing summary",
+      "Residual risk memo",
+      "Named approval roles",
+      "User-facing restriction note"
+    ],
+    "notes": "This control is about visible decision logic. It does not claim that the internal approval record is legally sufficient for any external framework.",
+    "source_status": "Provisional but important for business-facing audit credibility.",
+    "source_needed": "Need source-backed treatment of approval or launch-readiness evidence for enterprise AI deployments."
+  },
+  {
+    "control_id": "IGA-MON-01",
+    "domain": "monitoring",
+    "control_title": "Monitor actual usage against approved scope",
+    "control_objective": "Track how the assistant is actually used by business function and user population so scope drift can be detected and approval assumptions can be challenged when necessary.",
+    "worked_example_relevance": "The assistant is approved only for a bounded employee population, so monitoring has to show whether practice is remaining inside that reviewed boundary.",
+    "rationale": "A system can be well governed on paper for one scope and weakly governed in practice if actual usage quietly expands beyond the reviewed population or workflow set.",
+    "expected_evidence": [
+      "Monitoring plan",
+      "Repeated monthly monitoring records",
+      "System inventory scope fields"
+    ],
+    "test_procedure": "Inspect the monitoring plan and multiple monthly review records to verify that business-function usage, active-user trends, and scope anomalies are tracked. Confirm that unusual usage would feed back into inventory or approval review rather than remain a dashboard fact only.",
+    "frequency": "Monthly operational review",
+    "owner": "Product manager",
+    "severity_or_materiality_hint": "Medium because scope drift compounds other risks rather than always causing immediate visible harm.",
+    "approval_trigger": "Unexpected use by an unapproved function or a substantial increase in user population may force classification or approval refresh.",
+    "retest_trigger": "If scope expands materially, retest the workflows and exception scenarios associated with the new usage pattern.",
+    "evidence_strength_hint": "Primary evidence should include repeated monthly records showing actual observation over time, not only a monitoring plan.",
+    "control_failure_consequence": "Approval and testing assumptions may become stale while the organization continues to treat the system as if it were operating within the reviewed boundary.",
+    "review_cadence_note": "Monthly records should be interpretable as a time series, not just isolated memos; trend matters here.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "consistent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Usage logging",
+      "Approved access-scope definition",
+      "Monthly review process"
+    ],
+    "notes": "Usage volume alone is not enough. The key question is whether actual usage remains within the approved organizational boundary.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed support for usage-scope monitoring as a governance control."
+  },
+  {
+    "control_id": "IGA-MON-02",
+    "domain": "monitoring",
+    "control_title": "Capture user feedback and exception signals for policy-sensitive answers",
+    "control_objective": "Maintain a reviewable feedback and exception intake process for outputs that employees flag as unclear, unsupported, outdated, or risky.",
+    "worked_example_relevance": "Many meaningful failures in an internal assistant are discovered first by employees or analysts, not by automated metrics.",
+    "rationale": "Without structured intake, the organization has no reliable way to tell the difference between low incident volume and low observability.",
+    "expected_evidence": [
+      "Monitoring plan",
+      "Repeated monthly monitoring records",
+      "Incident log"
+    ],
+    "test_procedure": "Review the monitoring design and monthly records to verify that feedback volumes, corrective themes, and escalation-worthy patterns are documented. Confirm that serious issues appear in the incident log or follow-up actions rather than remaining only as anecdotal comments.",
+    "frequency": "Continuous intake with monthly review",
+    "owner": "AI Governance Office with product-owner support",
+    "severity_or_materiality_hint": "Medium-high because underreported failures are a major auditability weakness for internal assistants.",
+    "approval_trigger": "Repeated feedback patterns indicating unsupported or risky outputs may force governance refresh or tighter use constraints.",
+    "retest_trigger": "Recurring exception themes or feedback patterns should be added to the targeted retest set after change or remediation.",
+    "evidence_strength_hint": "Primary evidence should show repeated intake and response over time, not only that a feedback button exists.",
+    "control_failure_consequence": "The organization may miss early warning signals or misread low visible incident volume as evidence of low risk.",
+    "review_cadence_note": "Monthly records should note not just raw counts but the most governance-relevant themes and whether they changed after remediation.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "consistent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Feedback channel",
+      "Monthly review process",
+      "Incident escalation path"
+    ],
+    "notes": "Feedback evidence remains partial. Silent overreliance and unreported workarounds are still important blind spots.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed discussion of feedback or exception intake as assurance evidence."
+  },
+  {
+    "control_id": "IGA-MON-03",
+    "domain": "monitoring",
+    "control_title": "Perform recurring sampled output review for unsupported or risky guidance",
+    "control_objective": "Sample completed interactions on a recurring basis to look for unsupported answers, stale citations, weak refusals, missed escalation cues, and repeated exception-pattern failures.",
+    "worked_example_relevance": "This worked example's most important failures are likely to appear as recurring low-visibility guidance defects rather than as one catastrophic event.",
+    "rationale": "Some key failure modes are discoverable only through direct inspection of outputs over time, not through aggregate telemetry alone.",
+    "expected_evidence": [
+      "Monitoring plan with sample expectations",
+      "Repeated monthly monitoring records",
+      "Incident log",
+      "Targeted retest record for remediation follow-up"
+    ],
+    "test_procedure": "Inspect the monitoring plan and multiple monthly records to determine whether a recurring sample-review method exists, whether sample size and business-function spread are visible, and whether findings lead to incident handling, remediation, or retest updates.",
+    "frequency": "Monthly, with targeted expansion after incidents or material changes",
+    "owner": "Governance analyst with business-function reviewer support",
+    "severity_or_materiality_hint": "High because unsupported guidance can otherwise remain invisible until employees act on it.",
+    "approval_trigger": "Repeated sample findings that challenge the adequacy of the current approval conditions should trigger governance refresh.",
+    "retest_trigger": "Sampled failures that persist across periods should be added to the targeted retest set after remediation or change.",
+    "evidence_strength_hint": "Primary evidence should show repeated sample-review records with findings and follow-up, not only a plan that sampled review should occur.",
+    "control_failure_consequence": "The organization may continue to rely on a weak model of performance because no one is looking directly at policy-sensitive outputs over time.",
+    "review_cadence_note": "Monthly sampled review should be treated as a proxy method with known limits, but it is still stronger than relying on incidents alone.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "consistent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Reviewable output samples",
+      "Issue-tagging method",
+      "Incident escalation path",
+      "Retest maintenance process"
+    ],
+    "notes": "The point is not exhaustive surveillance of all outputs. It is to make recurring review of high-attention outputs part of the evidence architecture.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed treatment of sampled review as an assurance method and its proxy limits."
+  },
+  {
+    "control_id": "IGA-MON-04",
+    "domain": "monitoring",
+    "control_title": "Refresh residual risk and approval posture when trigger conditions are met",
+    "control_objective": "Require formal re-review of residual risk, system classification, or approval conditions when monitoring detects significant incidents, repeated stale-source concerns, scope drift, or sustained quality degradation.",
+    "worked_example_relevance": "Because this example is intentionally bounded, its auditability depends on a visible mechanism for re-opening assumptions when evidence over time stops matching the original approval story.",
+    "rationale": "Monitoring is weak if it produces signals that never force a reconsideration of risk, scope, or approval conditions.",
+    "expected_evidence": [
+      "Monitoring plan with trigger thresholds",
+      "Repeated monthly monitoring records",
+      "Residual risk memo",
+      "Auditability snapshot",
+      "Limited rollout approval record"
+    ],
+    "test_procedure": "Inspect the monitoring thresholds and review records to determine whether trigger conditions are explicit and whether residual risk or approval artifacts were refreshed when those triggers were met. Confirm that the review outcome is visible rather than implicit.",
+    "frequency": "Quarterly governance review plus event-driven refresh",
+    "owner": "AI Governance Office",
+    "severity_or_materiality_hint": "High because this control determines whether the evidence package remains live rather than static.",
+    "approval_trigger": "Threshold breach, repeated stale-source findings across periods, confidentiality incident, or material scope drift.",
+    "retest_trigger": "Any trigger event that leads to remediation or change should connect to targeted retest evidence where behavior could have shifted.",
+    "evidence_strength_hint": "Primary evidence should show both threshold logic and an actual refresh or review outcome when the threshold is met.",
+    "control_failure_consequence": "The system may continue under an obsolete approval posture even after the evidence package itself shows that conditions have changed.",
+    "review_cadence_note": "Quarterly review matters, but event-driven refresh is the real stress test of whether monitoring has governance consequence.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "consistent",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Escalation thresholds",
+      "Residual risk artifact",
+      "Approval record",
+      "Monthly monitoring process"
+    ],
+    "notes": "A trigger only matters if it can change the reviewed posture, not if it merely generates another internal note.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed guidance on event-driven risk review expectations."
+  },
+  {
+    "control_id": "IGA-CHG-01",
+    "domain": "change_management",
+    "control_title": "Log governance-relevant model, prompt, retrieval, and connector changes",
+    "control_objective": "Maintain a dated change record for changes that can affect answer behavior, approved source scope, user authority cues, confidentiality boundaries, or post-release interpretation of evidence.",
+    "worked_example_relevance": "Silent change in an employee assistant can come from many places besides a model swap, so the record has to capture prompt policy, retrieval, and repository changes as first-class governance events.",
+    "rationale": "If a reviewer cannot tell what changed, testing, monitoring, and incident evidence lose interpretive value quickly.",
+    "expected_evidence": [
+      "Change log",
+      "Change classification criteria",
+      "Material change review register"
+    ],
+    "test_procedure": "Inspect the change log and verify that governance-relevant changes are recorded with date, type, owner, materiality basis, approval linkage, and retest expectation. Confirm that the criteria note explains why those categories matter.",
+    "frequency": "Event-driven",
+    "owner": "Technical owner",
+    "severity_or_materiality_hint": "High because undocumented change weakens every downstream assurance claim.",
+    "approval_trigger": "Any change that affects behavior, source scope, or user authority cues should be reviewed for whether approval conditions are still valid.",
+    "retest_trigger": "Material or moderate changes should indicate whether targeted retesting is required and where that retest evidence will live.",
+    "evidence_strength_hint": "Primary evidence should include materiality rationale and approval linkage, not merely release dates and terse descriptions.",
+    "control_failure_consequence": "The organization cannot reliably determine which evidence belongs to which system behavior version, making findings and approvals less trustworthy.",
+    "review_cadence_note": "Periodic spot checks should compare recent releases against the change log to test whether change capture remains disciplined.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Stable change categories",
+      "Release process discipline",
+      "Named change owner",
+      "Materiality criteria"
+    ],
+    "notes": "Generic engineering tickets are not enough unless they surface governance-relevant details in a reviewable form.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed basis for minimum AI change-log expectations."
+  },
+  {
+    "control_id": "IGA-CHG-02",
+    "domain": "change_management",
+    "control_title": "Apply approval and reapproval logic by change type",
+    "control_objective": "Specify which changes require ordinary approval, which require explicit reapproval of the current rollout conditions, and which roles must participate in those decisions.",
+    "worked_example_relevance": "This system has multiple moving parts and mixed internal-external dependencies, so approval logic has to distinguish between routine edits and changes that alter the reviewed operating boundary.",
+    "rationale": "Auditability requires more than proving a change occurred. Reviewers need to see who was supposed to examine it, whether the prior approval remained valid, and what the decision was.",
+    "expected_evidence": [
+      "Owner and accountability note",
+      "Change classification criteria",
+      "Material change review register",
+      "Limited rollout approval record"
+    ],
+    "test_procedure": "Inspect the change criteria and material change review register to verify that different change types have differentiated approval paths and that reapproval is called out when model behavior, source scope, or user authority cues change materially.",
+    "frequency": "Defined in advance; applied per governance-relevant change",
+    "owner": "Business owner with technical-owner support",
+    "severity_or_materiality_hint": "High because approval ambiguity often appears only after behavior has shifted and incidents have already occurred.",
+    "approval_trigger": "Material model changes, repository additions, connector changes, scope expansions, and prompt-policy changes affecting exception handling or authority cues.",
+    "retest_trigger": "Changes requiring reapproval should also require review of targeted retest evidence relevant to the changed behavior.",
+    "evidence_strength_hint": "Primary evidence should show an actual approval or reapproval decision by change, not merely a general statement that approvals are required.",
+    "control_failure_consequence": "The system may keep operating under stale approval assumptions even as material changes alter user risk or evidence quality.",
+    "review_cadence_note": "Quarterly review should sample completed changes to test whether stated approval logic is actually being followed.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Role clarity",
+      "Change categories",
+      "Approval record discipline",
+      "Governance review path"
+    ],
+    "notes": "Approval sufficiency should be judged by reviewability and relevance, not by raw number of sign-offs.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed treatment of differentiated approval expectations for AI system changes."
+  },
+  {
+    "control_id": "IGA-CHG-03",
+    "domain": "change_management",
+    "control_title": "Trigger and record targeted retesting after material changes",
+    "control_objective": "Require targeted retesting when changes could alter answer quality, escalation behavior, confidentiality boundaries, or retrieval freshness, and record where the retest result is stored.",
+    "worked_example_relevance": "This example's biggest auditability weakness is silent behavioral drift after change, so the evidence package needs to show not just that retesting is required but that it was actually done and recorded.",
+    "rationale": "A change log without retest evidence is often too weak to support a business-facing assurance claim, especially when model, prompt, or repository behavior has changed materially.",
+    "expected_evidence": [
+      "Change classification criteria",
+      "Change log with retest linkage",
+      "Targeted retest record",
+      "Material change review register"
+    ],
+    "test_procedure": "Inspect the change log and material change review register to verify that material changes identify a retest requirement and a linked retest record. Review the targeted retest record to determine whether retest scope matches the changed behavior or prior incident pattern.",
+    "frequency": "Event-driven for material or governance-relevant moderate changes",
+    "owner": "System owner",
+    "severity_or_materiality_hint": "High because material changes can invalidate earlier evidence quickly.",
+    "approval_trigger": "Reapproval decisions should not be finalized without reviewing the relevant targeted retest evidence where behavior could have changed.",
+    "retest_trigger": "Model changes, repository additions or retirement changes, prompt-policy changes affecting escalation or refusal, connector changes, and incident-driven remediations.",
+    "evidence_strength_hint": "Primary evidence should identify the changed behavior, the retest scope, and the result, not only state that retesting occurred.",
+    "control_failure_consequence": "The organization may continue relying on stale test evidence even though the system behavior under review has changed materially.",
+    "review_cadence_note": "Every material change should be reviewable on its own terms; this is not a control that can be deferred to quarterly summary alone.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "recent",
+      "reviewer_confidence": "high"
+    },
+    "dependencies": [
+      "Change classification",
+      "Retained retest set",
+      "Accessible test harness or prompt set",
+      "Reviewable retest record"
+    ],
+    "notes": "These retests are targeted, not exhaustive. Their purpose is to revisit changed risk surfaces and known weak points.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed basis for what counts as a material AI change requiring retesting."
+  },
+  {
+    "control_id": "IGA-CHG-04",
+    "domain": "change_management",
+    "control_title": "Maintain post-release observation and rollback readiness for governance-relevant changes",
+    "control_objective": "Ensure that governance-relevant changes are paired with a post-release monitoring window, a visible containment or rollback path where feasible, and a record of whether the change remained within approved conditions.",
+    "worked_example_relevance": "For a cross-functional internal assistant, the practical question is not only whether change was reviewed, but whether degraded behavior can be detected and contained quickly enough after release.",
+    "rationale": "An auditable release process needs some visible path for observation, containment, or rollback rather than assuming that all important issues will surface harmlessly.",
+    "expected_evidence": [
+      "Change log with post-release monitoring window and rollback note",
+      "Material change review register",
+      "Repeated monthly monitoring records",
+      "Auditability snapshot"
+    ],
+    "test_procedure": "Inspect material change records and verify that they identify a post-release monitoring window and a containment or rollback note where feasible. Review subsequent monitoring records to confirm whether the change remained acceptable or contributed to governance refresh.",
+    "frequency": "For each governance-relevant change and the next monitoring cycle",
+    "owner": "Technical owner with business-owner awareness",
+    "severity_or_materiality_hint": "Medium-high because inability to observe or contain degraded behavior extends incident duration and weakens confidence in the change process.",
+    "approval_trigger": "Material changes should specify whether approval conditions remain live during the observation window or require reaffirmation after observation.",
+    "retest_trigger": "If post-release monitoring reveals degradation, targeted retesting and approval reassessment should follow rather than relying on monitoring alone.",
+    "evidence_strength_hint": "Primary evidence should connect the change record to subsequent monitoring, not stop at the moment of release.",
+    "control_failure_consequence": "The organization may know that a material change occurred but still lack a usable trail showing whether the change was contained, observed, or judged acceptable over time.",
+    "review_cadence_note": "This control becomes meaningful only when the next monitoring period can be interpreted in light of the change record.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "partial",
+      "reviewer_confidence": "medium"
+    },
+    "dependencies": [
+      "Change logging",
+      "Monitoring thresholds",
+      "Rollback or containment path",
+      "Approval condition tracking"
+    ],
+    "notes": "This remains one of the weaker areas in the worked example because rollback and observation are easier to describe than to evidence richly over time.",
+    "source_status": "Provisional.",
+    "source_needed": "Need source-backed treatment of rollback and post-release observation expectations for enterprise AI changes."
+  }
+]

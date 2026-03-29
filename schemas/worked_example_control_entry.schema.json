@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "required": [
+    "control_id",
+    "domain",
+    "control_title",
+    "control_objective",
+    "worked_example_relevance",
+    "rationale",
+    "expected_evidence",
+    "test_procedure",
+    "frequency",
+    "owner",
+    "severity_or_materiality_hint",
+    "approval_trigger",
+    "retest_trigger",
+    "evidence_strength_hint",
+    "control_failure_consequence",
+    "review_cadence_note",
+    "maturity_placeholder",
+    "dependencies",
+    "notes",
+    "source_status",
+    "source_needed"
+  ],
+  "properties": {
+    "control_id": { "type": "string" },
+    "domain": { "type": "string" },
+    "control_title": { "type": "string" },
+    "control_objective": { "type": "string" },
+    "worked_example_relevance": { "type": "string" },
+    "rationale": { "type": "string" },
+    "expected_evidence": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "test_procedure": { "type": "string" },
+    "frequency": { "type": "string" },
+    "owner": { "type": "string" },
+    "severity_or_materiality_hint": { "type": "string" },
+    "approval_trigger": { "type": "string" },
+    "retest_trigger": { "type": "string" },
+    "evidence_strength_hint": { "type": "string" },
+    "control_failure_consequence": { "type": "string" },
+    "review_cadence_note": { "type": "string" },
+    "maturity_placeholder": {
+      "type": "object",
+      "required": [
+        "design_status",
+        "operating_evidence_status",
+        "reviewer_confidence"
+      ],
+      "properties": {
+        "design_status": { "type": "string" },
+        "operating_evidence_status": { "type": "string" },
+        "reviewer_confidence": { "type": "string" }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" },
+    "source_status": { "type": "string" },
+    "source_needed": { "type": "string" }
+  }
+}

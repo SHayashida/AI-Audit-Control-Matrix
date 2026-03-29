@@ -1,0 +1,19 @@
+{
+  "title": "AI Audit Control Matrix 1.0 (v0.1)",
+  "creators": [
+    {
+      "name": "Shayashida"
+    }
+  ],
+  "description": "Curated public-facing release surface for Representative Work 1 from the broader AI Auditability Architect project.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "AI auditability",
+    "AI governance",
+    "control matrix",
+    "evidence architecture",
+    "low observability"
+  ],
+  "upload_type": "publication",
+  "publication_type": "workingpaper"
+}

@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "required": [
+    "system_id",
+    "system_name",
+    "system_owner",
+    "business_owner",
+    "description",
+    "lifecycle_state",
+    "use_case_category",
+    "deployment_context",
+    "material_dependencies",
+    "risk_notes",
+    "last_reviewed"
+  ],
+  "properties": {
+    "system_id": { "type": "string" },
+    "system_name": { "type": "string" },
+    "system_owner": { "type": "string" },
+    "business_owner": { "type": "string" },
+    "description": { "type": "string" },
+    "lifecycle_state": { "type": "string" },
+    "use_case_category": { "type": "string" },
+    "deployment_context": { "type": "string" },
+    "material_dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risk_notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "last_reviewed": { "type": "string" }
+  }
+}

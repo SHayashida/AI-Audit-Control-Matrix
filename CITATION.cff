@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "AI Audit Control Matrix 1.0 (v0.1)"
+message: "If you use this repository, please cite this release."
+authors:
+  - family-names: "Shayashida"
+version: "v0.1.0"
+date-released: "2026-03-29"
+license: "CC-BY-4.0"
+abstract: >-
+  A bounded AI auditability architecture for low-observability environments,
+  including an auditability thesis, evidence hierarchy, assurance-boundary
+  treatment, implementation profiles, a control-matrix architecture, and a
+  Profile B worked example for an internal employee-facing generative AI assistant.
+keywords:
+  - AI auditability
+  - AI governance
+  - control matrix
+  - evidence architecture
+  - internal audit
+  - low observability

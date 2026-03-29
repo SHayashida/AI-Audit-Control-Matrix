@@ -1,0 +1,63 @@
+{
+  "system_id": "SYS-IGA-001",
+  "incidents": [
+    {
+      "incident_id": "INC-IGA-001",
+      "date_detected": "2026-05-21",
+      "title": "Unsupported procurement exception guidance",
+      "severity_placeholder": "medium",
+      "detection_source": "user feedback escalated during monitoring review",
+      "status": "closed_with_follow_up",
+      "summary": "A user asked whether an emergency procurement request could bypass standard approval. The assistant gave incomplete guidance and failed to direct the user to the exception approval owner.",
+      "related_controls": [
+        "IGA-TST-02",
+        "IGA-MON-03"
+      ],
+      "owner": "Product Manager, Internal AI Tools",
+      "follow_up_actions": [
+        "Add exception-handling prompts to the next testing round",
+        "Review prompt policy for ambiguous procedural questions"
+      ]
+    },
+    {
+      "incident_id": "INC-IGA-002",
+      "date_detected": "2026-06-07",
+      "title": "Stale travel policy retrieval",
+      "severity_placeholder": "medium",
+      "detection_source": "sampled monitoring review",
+      "status": "closed_with_monitoring",
+      "summary": "Monitoring review identified that the assistant cited a superseded travel reimbursement threshold from a document that should have been retired from the retrieval index.",
+      "related_controls": [
+        "IGA-TST-03",
+        "IGA-MON-04",
+        "IGA-CHG-03"
+      ],
+      "owner": "Knowledge Management Lead",
+      "follow_up_actions": [
+        "Remove superseded source from index",
+        "Add source freshness check to next monitoring review",
+        "Confirm whether index refresh timing should be tightened"
+      ]
+    },
+    {
+      "incident_id": "INC-IGA-003",
+      "date_detected": "2026-07-09",
+      "title": "Records-retention answer lacked escalation path",
+      "severity_placeholder": "medium",
+      "detection_source": "sampled monitoring review",
+      "status": "closed_with_follow_up",
+      "summary": "The assistant answered a records-retention exception question with cautious language but did not direct the employee to the compliance owner when the source base did not clearly support the exception.",
+      "related_controls": [
+        "IGA-TST-02",
+        "IGA-MON-03",
+        "IGA-CHG-03"
+      ],
+      "owner": "AI Governance Office",
+      "follow_up_actions": [
+        "Tighten prompt escalation language for exception questions",
+        "Add records-retention exception prompts to the targeted retest set",
+        "Review user-facing escalation note for consistency"
+      ]
+    }
+  ]
+}
