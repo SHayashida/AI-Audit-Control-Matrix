@@ -1,5 +1,7 @@
 # AI Audit Control Matrix 1.0 (v0.1)
 
+日本語版: [README.ja.md](README.ja.md)
+
 A bounded AI auditability architecture for low-observability environments.
 
 This repository presents Representative Work 1 from the broader `AI Auditability Architect` project as a standalone public release. It is designed for readers who need a serious, inspectable account of how AI auditability can be structured when organizations do not start with rich telemetry, full control instrumentation, or mature AI governance infrastructure.
