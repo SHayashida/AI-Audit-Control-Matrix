@@ -5,7 +5,7 @@
       "name": "Shayashida"
     }
   ],
-  "description": "Curated public-facing release surface for Representative Work 1 from the broader AI Auditability Architect project.",
+  "description": "A bounded AI auditability architecture for low-observability environments, including an auditability thesis, control architecture, implementation profiles, and a Profile B worked example for an internal employee-facing generative AI assistant.",
   "license": "cc-by-4.0",
   "keywords": [
     "AI auditability",

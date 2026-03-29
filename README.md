@@ -2,89 +2,38 @@
 
 A bounded AI auditability architecture for low-observability environments.
 
-This repository is the public-facing release surface for Representative Work 1 from the broader `AI Auditability Architect` project. It is intentionally narrower than the development repository. Its purpose is to make the control-matrix contribution legible, reviewable, and citable without requiring an external reader to navigate the full monorepo.
+This repository presents Representative Work 1 from the broader `AI Auditability Architect` project as a standalone public release. It is designed for readers who need a serious, inspectable account of how AI auditability can be structured when organizations do not start with rich telemetry, full control instrumentation, or mature AI governance infrastructure.
 
-## What This Repository Is
+The core contribution is a bounded architecture that connects an auditability thesis, a control architecture, implementation profiles, and a worked example. The central question is not whether an organization can describe its AI system in general terms. The question is whether governance-relevant claims about that system can be examined through identifiable controls, reviewable evidence, test procedures, approval logic, monitoring, retest logic, and explicit assurance limits.
 
-`AI Audit Control Matrix 1.0 (v0.1)` is a disciplined architecture for reviewing AI systems through:
+In practice, `low-observability` means conditions such as partial logging, limited direct evidence of user reliance, incomplete visibility into vendor-controlled model changes, and dependence on sampled review rather than exhaustive operational observation. This release is built for those conditions. It does not treat them as ideal, but it does treat them as common and governable.
 
-- governance-relevant assertions
-- controls
-- evidence
-- test procedures
-- approval and reapproval logic
-- monitoring
-- targeted retesting after material change
-- residual risk and explicit assurance boundaries
+What you will find here is a compact architecture with four linked layers:
 
-The repository is strongest in the setting that is often underspecified in AI governance work: ordinary business environments where observability is incomplete, telemetry is limited, and third-party dependencies are only partially transparent.
-
-## Why Low-Observability Environments Matter
-
-Many real AI systems are not operated under ideal audit conditions. They may rely on:
-
-- partial logging rather than rich event telemetry
-- sampled review rather than exhaustive behavioral observation
-- vendor release notes rather than full technical transparency
-- socio-technical controls, approval discipline, and documented boundaries rather than direct measurement of every relevant property
-
-That does not make auditability impossible. It changes what can be claimed. This release is built around that premise.
-
-## What This Release Contributes
-
-This v0.1 release provides four connected layers:
-
-1. a compact auditability thesis
-2. a reference control-matrix architecture
+1. an auditability thesis
+2. a reference control architecture
 3. bounded implementation profiles under different observability conditions
-4. one concrete `Profile B` worked example for an internal employee-facing generative AI assistant
+4. a real `Profile B` worked example for an internal employee-facing generative AI assistant
 
-The worked example is not the whole framework. It is the first bounded implementation instance used to show what a serious low-observability package can look like in practice.
+`Profile B` is the low-observability implementation mode in this release. It is valid, bounded, and useful. It is not presented as a deficient imitation of a richer package. Its role is to show how serious review structures can still exist when evidence is mixed, monitoring is sampled, and assurance ceilings must remain explicit.
 
-## What Profile B Means
+This v0.1 release does not claim to be a complete AI audit standard, a full legal or regulatory crosswalk, a fully built higher-observability package, or a basis for strong assurance claims beyond what the evidence supports. It is a disciplined public release for readers who want a practical and method-aware starting point for AI auditability work in constrained real-world settings.
 
-`Profile B` is the low-observability / startup-constrained implementation mode. It is not a failed version of a richer package. It is a valid bounded profile with a lower assurance ceiling and a different evidence mix.
-
-In this release, Profile B relies more heavily on:
-
-- explicit use boundaries
-- structured inventory and approval records
-- targeted testing and retesting
-- sampled monitoring over time
-- retrieval source ownership
-- change review and reapproval logic
-- explicit non-claims about what remains only partially observable
-
-## What v0.1 Claims
-
-This release claims that a bounded AI auditability architecture can be made reviewable even when telemetry and observability are limited, provided that:
-
-- claims are converted into explicit controls
-- evidence expectations and test procedures are visible
-- approval and retest logic are not collapsed into generic documentation
-- repeated monitoring exists
-- and assurance limits remain explicit
-
-## What v0.1 Does Not Claim
-
-This release does not claim:
-
-- a finished general theory of AI audit
-- a complete legal or standards crosswalk
-- exhaustive assurance over AI behavior under incomplete observability
-- a full higher-observability implementation package
-- that `Profile B` supports `Profile A`-level claims
-
-## Where To Start Reading
+## Where To Start
 
 1. [`docs/representative_work_1_overview.md`](docs/representative_work_1_overview.md)
 2. [`architecture/auditability_thesis.md`](architecture/auditability_thesis.md)
-3. [`architecture/evidence_hierarchy.md`](architecture/evidence_hierarchy.md)
-4. [`architecture/assurance_boundaries.md`](architecture/assurance_boundaries.md)
-5. [`profiles/implementation_profiles.md`](profiles/implementation_profiles.md)
-6. [`artifacts/control_matrix_architecture.md`](artifacts/control_matrix_architecture.md)
-7. [`artifacts/v0_1_release_note.md`](artifacts/v0_1_release_note.md)
-8. [`worked-example/internal-genai-assistant/README.md`](worked-example/internal-genai-assistant/README.md)
+3. [`profiles/implementation_profiles.md`](profiles/implementation_profiles.md)
+4. [`artifacts/control_matrix_architecture.md`](artifacts/control_matrix_architecture.md)
+5. [`releases/v0.1.0.md`](releases/v0.1.0.md)
+6. [`worked-example/internal-genai-assistant/README.md`](worked-example/internal-genai-assistant/README.md)
+
+## Who This Is For
+
+- practitioners building AI governance in constrained operating environments
+- internal audit, risk, control, and governance professionals evaluating AI systems that are important but not fully instrumented
+- researchers interested in auditability as an evidence and assurance architecture problem
+- collaborators assessing whether the profile-based design is a credible foundation for later expansion
 
 ## Repository Layout
 
@@ -110,6 +59,7 @@ This repository includes:
 - [`.zenodo.json`](.zenodo.json)
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`releases/v0.1.0.md`](releases/v0.1.0.md)
+- [`releases/zenodo_description_v0_1_0.md`](releases/zenodo_description_v0_1_0.md)
 
 ## Scope Discipline
 
