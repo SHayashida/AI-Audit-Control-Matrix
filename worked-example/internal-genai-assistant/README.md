@@ -4,6 +4,14 @@ This worked example instantiates the release around a realistic hypothetical sys
 
 It should be read as a `Profile B: Low-Observability / Startup-Constrained` implementation, not as the whole framework.
 
+## Using the v0.2 matrix with this example
+
+The [v0.2.0 controls](../../artifacts/internal_genai_assistant_priority_controls.json) define the current review procedures. The [traceability table](control_to_evidence_traceability.csv) carries forward evidence assessments from the historical example and records gaps for the new controls. A historical coverage label applies to the assertion in its row. A v0.2 control decision requires checking its current acceptance criteria and evidence window.
+
+- `covered_partial` on a new row identifies useful historical material and a follow-up needed for the new criterion.
+- `evidence_missing` identifies a required assessment or record absent from the pack. Evidence ID and path are blank in these rows.
+- `applicability_unverified` identifies a scope assumption that needs direct configuration evidence. The described assistant performs drafting and read-only retrieval. Confirm the configured boundary before recording a decision for `IGA-ACT-01`.
+
 ## System Summary
 
 - `system_id`: `SYS-IGA-001`

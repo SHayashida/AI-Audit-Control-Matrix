@@ -1,11 +1,11 @@
 {
-  "title": "AI Audit Control Matrix 1.0 (v0.1)",
+  "title": "AI Audit Control Matrix v0.2.0",
   "creators": [
     {
       "name": "Shayashida"
     }
   ],
-  "description": "A bounded AI auditability architecture for low-observability environments, including an auditability thesis, control architecture, implementation profiles, and a Profile B worked example for an internal employee-facing generative AI assistant.",
+  "description": "A bounded AI auditability architecture for low-observability environments, with 24 source-mapped controls and a Profile B worked example for an internal employee-facing generative AI assistant. Sources were reviewed as of 2026-12-12.",
   "license": "cc-by-4.0",
   "keywords": [
     "AI auditability",

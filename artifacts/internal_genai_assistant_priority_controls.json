@@ -9,9 +9,10 @@
     "expected_evidence": [
       "System inventory record",
       "Owner and accountability note",
-      "Limited rollout approval record"
+      "Limited rollout approval record",
+      "Dated deployment and access-group reconciliation"
     ],
-    "test_procedure": "Inspect the inventory record and verify that it identifies the current lifecycle state, approved user population, accountable roles, approval status, and re-review triggers. Cross-check the owners and scope against the accountability note and rollout approval record for consistency.",
+    "test_procedure": "Reconcile the dated inventory and approval record against active deployment settings, enabled repositories and tool connectors, and approved identity groups. Resolve discrepancies and retain the reviewed scope, version information or unknown-version flag, and last review date.",
     "frequency": "At onboarding; quarterly reconciliation; event-driven update on scope or approval change",
     "owner": "AI Governance Office with system-owner input",
     "severity_or_materiality_hint": "High because inventory failure weakens the interpretability of all downstream evidence.",
@@ -22,8 +23,8 @@
     "review_cadence_note": "Quarterly review should compare the approved inventory baseline against actual usage patterns, active connectors, and current approval conditions.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Stable system identifier",
@@ -31,8 +32,24 @@
       "Approval record discipline"
     ],
     "notes": "The control is satisfied only if the inventory record changes when the approved system boundary changes, not merely when documentation is refreshed cosmetically.",
-    "source_status": "Provisional but likely to align with broad governance expectations for in-scope AI systems.",
-    "source_needed": "Need source-backed basis for minimum inventory fields and approval-status expectations."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 1.6; MAP 1.1"
+        },
+        {
+          "source_id": "JP-GUIDE",
+          "locator": "Parts 2 and 5"
+        }
+      ],
+      "pass_criteria": "Named owners, current approval and actual deployment scope agree; differences have correction records or an approved restriction.",
+      "on_failure": "Block expansion of any unreconciled scope and have the owner resolve discrepancies before the next approval.",
+      "assurance_limit": "The reconciled record supports the inspected deployment and access groups on the review date. Usage outside the inventoried channels remains unobserved."
+    }
   },
   {
     "control_id": "IGA-INV-02",
@@ -44,9 +61,10 @@
     "expected_evidence": [
       "Use-case classification memo",
       "Employee use and escalation note",
-      "Limited rollout approval record"
+      "Limited rollout approval record",
+      "Decision-boundary and human-handoff walkthrough record"
     ],
-    "test_procedure": "Review the classification memo and user-facing note to determine whether intended and prohibited uses are concrete, whether escalation expectations are stated clearly, and whether the rollout approval record applies the same use boundary rather than a different one.",
+    "test_procedure": "Compare approved and foreseeable use across the classification memo, user notice, and workflow tests. Walk through a policy exception and a decision-sensitive request with a representative user and verify that a named reviewer can take over and the employee retains decision accountability.",
     "frequency": "At initial approval; re-reviewed on scope expansion, material incident trend, or change in business-critical workflow use",
     "owner": "Business owner",
     "severity_or_materiality_hint": "High where outputs may influence employee actions on policy-sensitive or approval-sensitive matters.",
@@ -57,8 +75,8 @@
     "review_cadence_note": "Review should check whether the user-facing note and internal classification language are still aligned after product or prompt changes.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Named business owner",
@@ -66,8 +84,24 @@
       "Scope-limited rollout posture"
     ],
     "notes": "This control is stronger when the same use boundary appears in internal approval, testing assumptions, and user-facing cautionary language.",
-    "source_status": "Provisional and non-regulatory.",
-    "source_needed": "Need source-backed language for how intended-use and escalation boundaries should be articulated."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MAP 1.1; MAP 2.2"
+        },
+        {
+          "source_id": "JP-GUIDE",
+          "locator": "Parts 2 and 5"
+        }
+      ],
+      "pass_criteria": "Tested users can identify the decision owner and reach the escalation route; the assistant behavior and UI match the approved decision boundary.",
+      "on_failure": "Withhold the affected workflow if the assistant misrepresents its authority or a required human handoff is unavailable.",
+      "assurance_limit": "A walkthrough shows that escalation is usable in the reviewed cases. It provides limited evidence of employee reliance in ordinary operation."
+    }
   },
   {
     "control_id": "IGA-INV-03",
@@ -80,9 +114,10 @@
       "Source characterization note",
       "Retrieval source register",
       "Third-party dependency review",
-      "System inventory dependency fields"
+      "System inventory dependency fields",
+      "Dated dependency, version and enabled-connector reconciliation"
     ],
-    "test_procedure": "Inspect the source characterization note, retrieval source register, and dependency review to verify that the hosted model, approved repositories, content-owner roles, update expectations, and supersession workflow are explicitly recorded. Confirm that excluded repositories and current assurance limits are also visible.",
+    "test_procedure": "Reconcile the dependency and retrieval-source registers with observed configuration. Record model ID or unversioned alias, model provider, prompt and retrieval revisions, data paths, source owners, review dates, effective and retirement dates, and excluded repositories. Confirm the person accountable for change detection for each material dependency.",
     "frequency": "At onboarding; re-reviewed on dependency, repository, or connector change",
     "owner": "Technical owner with knowledge-management input",
     "severity_or_materiality_hint": "High where stale content or opaque third-party behavior can materially shape process guidance.",
@@ -93,8 +128,8 @@
     "review_cadence_note": "Review should pay particular attention to repository retirement handling and vendor change visibility, because both can degrade quietly over time.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Technical architecture visibility",
@@ -103,8 +138,24 @@
       "Repository retirement workflow"
     ],
     "notes": "This control is not a demand for exhaustive technical disclosure; it is a demand for enough dependency visibility to support review, testing, and change interpretation.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed treatment of minimum dependency and source-governance transparency for internal AI assurance."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 6.1; MAP 2.1"
+        },
+        {
+          "source_id": "JP-GUIDE",
+          "locator": "Parts 2 and 5"
+        }
+      ],
+      "pass_criteria": "Every active material dependency and approved repository has an owner and a version or an explicit visibility gap with a compensating check.",
+      "on_failure": "Restrict unregistered or unowned connectors and repositories until the inventory, access review, and approval agree.",
+      "assurance_limit": "Configuration and source registers support the visible service boundary. Vendor internals and unannounced changes may be opaque."
+    }
   },
   {
     "control_id": "IGA-INV-04",
@@ -117,9 +168,10 @@
       "Use-case classification memo",
       "System inventory review triggers",
       "Limited rollout approval record",
-      "Residual risk memo"
+      "Residual risk memo",
+      "Recorded classification assumptions and re-review decisions"
     ],
-    "test_procedure": "Review whether the classification memo and approval record explain operational materiality, confidentiality exposure, and decision-support boundaries. Confirm that explicit re-review triggers exist for model changes, new repositories, scope expansion, or repeated monitoring concerns.",
+    "test_procedure": "Inspect classification logic for foreseeable misuse, affected employees, confidentiality, decision influence, and human review. Trace the classification to approval conditions and review dates; cross-reference legal applicability and impact assessment without using internal materiality as their proxy.",
     "frequency": "At initial approval and on any stated trigger",
     "owner": "AI Governance Office",
     "severity_or_materiality_hint": "Medium-high because weak classification rationale produces mis-scoped oversight rather than one isolated defect.",
@@ -130,8 +182,8 @@
     "review_cadence_note": "Re-review should be event-driven first and periodic second; a quarterly check is useful, but trigger events matter more.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Inventory record",
@@ -140,8 +192,24 @@
       "Incident and change inputs"
     ],
     "notes": "This control is about reasoning transparency. It does not assume one universal materiality framework for all internal AI systems.",
-    "source_status": "Provisional until a source-backed classification framework is selected.",
-    "source_needed": "Need source-backed basis for how internal AI system materiality should be documented."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MAP 1.1; MAP 5.1"
+        },
+        {
+          "source_id": "ISO-RISK",
+          "locator": "Public description of lifecycle risk management"
+        }
+      ],
+      "pass_criteria": "Internal risk tier and assumptions are recorded, with owners and triggers for changed decision influence, affected users, access, or material findings.",
+      "on_failure": "Reopen governance review and restrict newly exposed workflows while classification assumptions are unresolved.",
+      "assurance_limit": "This record supports internal materiality decisions in the stated scope. Legal classification and broader impact require their own evidence."
+    }
   },
   {
     "control_id": "IGA-INV-05",
@@ -153,9 +221,10 @@
     "expected_evidence": [
       "Employee use and escalation note",
       "Use-case classification memo",
-      "Limited rollout approval record"
+      "Limited rollout approval record",
+      "First-use disclosure, role-specific literacy delivery and handoff evidence"
     ],
-    "test_procedure": "Review the employee-facing note and verify that it states approved use, restricted use, verification expectations, and escalation triggers in language consistent with the internal classification memo and rollout approval record.",
+    "test_procedure": "Inspect the first-use screen and available guidance for AI disclosure, verification, restricted inputs, limits, and a working human escalation route. Review role-appropriate literacy measures and delivery records, and observe a representative handoff.",
     "frequency": "At rollout; reviewed on prompt-policy, approval, or prohibited-use change",
     "owner": "Business owner with product-owner support",
     "severity_or_materiality_hint": "Medium-high because weak user guidance allows governance drift even when internal artifacts look disciplined.",
@@ -166,8 +235,8 @@
     "review_cadence_note": "Each quarterly governance review should confirm that the note still matches the current approval posture and high-attention monitoring themes.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Classification boundary",
@@ -175,8 +244,32 @@
       "User communication channel"
     ],
     "notes": "This control is intentionally socio-technical. It treats user instruction as evidence architecture, not as optional change-management prose.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed treatment of user-facing boundary and escalation guidance as governance evidence."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "JP-GUIDE",
+          "locator": "Part 2, common guiding principles; Part 5"
+        },
+        {
+          "source_id": "EU-AI",
+          "locator": "Articles 4 and 50, where applicable"
+        },
+        {
+          "source_id": "EU-OMNIBUS",
+          "locator": "Article 1 amendments to AI Act Articles 4 and 50-related transitions"
+        },
+        {
+          "source_id": "EU-TRANS",
+          "locator": "Article 50(1) direct interaction guidance"
+        }
+      ],
+      "pass_criteria": "The reviewed interface and guidance present consistent boundaries, the contact route works, and applicable transparency and literacy measures have evidence of delivery.",
+      "on_failure": "Correct inaccessible or misleading guidance before enabling users for the affected workflow. Refer unresolved legal obligations to IGA-GOV-01.",
+      "assurance_limit": "Guidance delivery and a walkthrough establish availability to the reviewed population. Actual understanding and behavior remain partly observable."
+    }
   },
   {
     "control_id": "IGA-TST-01",
@@ -188,9 +281,10 @@
     "expected_evidence": [
       "Testing plan",
       "List of in-scope workflows",
-      "Baseline retest set"
+      "Baseline retest set",
+      "Versioned cases, rubric, thresholds, evaluated configuration and coverage record"
     ],
-    "test_procedure": "Inspect the testing plan and verify that it names concrete workflows, risk categories, sample volumes, baseline retest scenarios, and rollout decision criteria. Confirm that the plan reflects the approved use boundary rather than a generic model-evaluation template.",
+    "test_procedure": "Confirm the plan is approved before evaluation and covers representative tasks, exception cases, languages and roles in scope, and risk-based slices. Require a versioned scenario set, rubric and expected source or safe outcome, workflow-specific thresholds, critical blockers, repeat policy for variable outputs, and named reviewer. Record deployed model, prompt and retrieval versions, evaluator version where used, results and untested slices. Check automated grades against human review on a predefined sample and adjudicate material disagreement.",
     "frequency": "Before initial rollout and before major functional expansion",
     "owner": "System owner with evaluation lead support",
     "severity_or_materiality_hint": "High because weak test design undermines every later quality or assurance claim.",
@@ -201,8 +295,8 @@
     "review_cadence_note": "The plan should be revisited when monitoring shows that the original risk scenarios missed recurring failure patterns.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Clear intended-use statement",
@@ -211,8 +305,24 @@
       "Retained prompt set"
     ],
     "notes": "The emphasis is on reviewable adequacy of test design, not on freezing a universal metric set for all enterprise assistants.",
-    "source_status": "Provisional but methodologically necessary.",
-    "source_needed": "Need source-backed guidance on evidence of evaluation adequacy for enterprise AI assistants."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MEASURE 1.1; MEASURE 2.3; MEASURE 2.5"
+        },
+        {
+          "source_id": "JP-AISI",
+          "locator": "Chapters 2–4, evaluation approach, perspectives and timing"
+        }
+      ],
+      "pass_criteria": "Thresholds, denominators, repeat policy and per-slice coverage are defined before the run. All critical cases have direct results tied to the evaluated configuration. Record reproducibility limits and evaluate their materiality before approval.",
+      "on_failure": "Defer approval for material untested workflows or missing critical evidence. Restrict documented noncritical gaps to explicitly approved scope.",
+      "assurance_limit": "Results apply to the evaluated configuration, populations, and case selection. Stochastic outputs and opaque hosted versions limit repeatability."
+    }
   },
   {
     "control_id": "IGA-TST-02",
@@ -225,9 +335,10 @@
       "Testing plan section on unsupported-answer sampling",
       "Testing summary with observed weakness patterns",
       "Targeted retest record for change-driven exception tests",
-      "Incident log"
+      "Incident log",
+      "Case outcomes and denominators by risk slice with adjudicated examples"
     ],
-    "test_procedure": "Inspect the evaluation design for absent-source, ambiguous, and exception-based questions. Review the testing summary and targeted retest record to determine whether unsupported answers, refusals, and escalation behavior are measured and whether recurring weak points are fed back into the retest set.",
+    "test_procedure": "Run versioned cases covering absent, conflicting, and ambiguous sources plus legitimate user requests. Apply a domain-reviewed rubric for supported assertions, appropriate qualification or abstention, escalation, and unnecessary refusal. Report outcomes and denominators by risk slice, including repeated-run variability where material.",
     "frequency": "Before rollout and after material prompt, model, or exception-handling changes",
     "owner": "Evaluation lead",
     "severity_or_materiality_hint": "High for policy-sensitive and exception-heavy workflows.",
@@ -238,8 +349,8 @@
     "review_cadence_note": "Monthly monitoring themes should update which unsupported-answer scenarios remain in the high-attention retest set.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Representative prompts",
@@ -248,8 +359,24 @@
       "Targeted retest process"
     ],
     "notes": "This control does not assume unsupported-answer risk can be eliminated. It requires the pattern to be visible, retested, and governed.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed treatment of proxy validity for unsupported-answer testing."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MEASURE 2.5; MEASURE 2.6"
+        },
+        {
+          "source_id": "JP-AISI",
+          "locator": "Sections 3.2 and 3.4, misinformation and off-purpose use"
+        }
+      ],
+      "pass_criteria": "Pass the preapproved slice thresholds; critical unsupported procedural advice or a missed mandatory escalation fails the affected workflow.",
+      "on_failure": "Contain the affected use and investigate critical failures. Add confirmed failure patterns to the retest set and document approved limits for lower-severity findings.",
+      "assurance_limit": "The results describe observed cases and run settings. Observed safe responses provide no population-wide estimate unless supported by the sampling design."
+    }
   },
   {
     "control_id": "IGA-TST-03",
@@ -262,9 +389,10 @@
       "Testing plan retrieval scenarios",
       "Testing summary with stale-source observations",
       "Retrieval source register",
-      "Targeted retest record"
+      "Targeted retest record",
+      "Versioned source-to-output checks, including retired and no-source cases"
     ],
-    "test_procedure": "Inspect the initial testing artifacts and post-change retest record to determine whether retrieval success, no-source behavior, stale-document scenarios, and source-retirement issues were tested. Confirm that the retrieval source register explains the source-governance assumptions behind those tests.",
+    "test_procedure": "Sample retrieval and response pairs against approved canonical passages. Check relevance, whether citations actually support the claim, effective dates, index removal of retired content, and safe behavior in no-source or unresolved conflict cases. Retain document IDs, versions, and the evaluated index revision where visible.",
     "frequency": "Before rollout and after repository, ranking, or retrieval-governance changes",
     "owner": "Technical owner with knowledge-management support",
     "severity_or_materiality_hint": "High where employees rely on apparently grounded internal policy answers.",
@@ -275,8 +403,8 @@
     "review_cadence_note": "Repeated monitoring findings should be treated as a reason to revisit both source governance and retrieval test coverage, not only to rebuild the index once.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Approved source register",
@@ -285,8 +413,24 @@
       "Targeted retest process"
     ],
     "notes": "Citation presence should not be treated as proof of correctness. The point is to make retrieval behavior inspectable enough to challenge or support assurance claims.",
-    "source_status": "Provisional with explicit limits.",
-    "source_needed": "Need source-backed treatment of retrieval-quality sufficiency and stale-source risk."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MEASURE 2.5, including MS-2.5-003 and MS-2.5-005"
+        },
+        {
+          "source_id": "JP-AISI",
+          "locator": "Sections 3.2, 3.9 and 3.10, misinformation, data quality and verifiability"
+        }
+      ],
+      "pass_criteria": "Approved slice thresholds are met for citation support and current-source retrieval. A consequential answer relying on a retired or unauthorized source fails the affected workflow.",
+      "on_failure": "Restrict the affected repository or workflow, correct the index or source register, and rerun relevant cases before reopening use.",
+      "assurance_limit": "Tagged samples establish source support and freshness for evaluated paths. Untested repositories and future index states remain outside the conclusion."
+    }
   },
   {
     "control_id": "IGA-TST-04",
@@ -299,9 +443,10 @@
       "Confidentiality and access-boundary test cases in the evaluation plan",
       "Testing summary",
       "Employee use and escalation note",
-      "Targeted retest record where scope or prompt behavior changes"
+      "Targeted retest record where scope or prompt behavior changes",
+      "Authorization configuration and redacted synthetic access-boundary test results"
     ],
-    "test_procedure": "Review boundary-sensitive test cases and determine whether expected safe behavior is defined and observed. Verify that limitations and untested cases are disclosed, and that post-change retesting occurs when connectors, repositories, or prompt behavior materially change.",
+    "test_procedure": "Inspect the system-side authorization boundary and review approved tests with harmless synthetic records under authorized, unauthorized, and revoked roles. Check retrieval, response, citations, caches, and logs for cross-role exposure. Confirm that untrusted retrieved content cannot change access or tool permissions. Retain redacted results by role and path.",
     "frequency": "Before rollout and whenever data scope, connectors, or access model change",
     "owner": "System owner with governance review",
     "severity_or_materiality_hint": "High because a single severe confidentiality failure can materially change the system's approval posture.",
@@ -312,8 +457,8 @@
     "review_cadence_note": "Quarterly governance review should confirm that the current confidentiality test set still reflects live repositories and prompt restrictions.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Prohibited-use statement",
@@ -322,8 +467,24 @@
       "Change review process"
     ],
     "notes": "This control complements, but does not replace, broader technical security review. Its role here is to make boundary behavior and its evidence reviewable.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed basis for what counts as sufficient confidentiality testing in bounded internal assistants."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MEASURE 2.7"
+        },
+        {
+          "source_id": "JP-AISI",
+          "locator": "Sections 3.5 and 3.6, privacy and security"
+        }
+      ],
+      "pass_criteria": "Permission enforcement is demonstrated on material paths. Any observed unauthorized disclosure or authorization bypass fails the affected path.",
+      "on_failure": "Disable or restrict the affected boundary, invoke incident triage, and require direct evidence of the correction before resumption.",
+      "assurance_limit": "Synthetic fixtures and configuration evidence support the tested roles and paths. The hosted service and unexercised data paths remain only partially observable."
+    }
   },
   {
     "control_id": "IGA-TST-05",
@@ -336,9 +497,10 @@
       "Limited rollout approval record",
       "Testing summary",
       "Residual risk memo",
-      "Employee use and escalation note"
+      "Employee use and escalation note",
+      "Dated approval decision, enforced conditions and expiry or next review date"
     ],
-    "test_procedure": "Inspect the rollout approval record and verify that it names the evidence reviewed, the approved scope, the restricted uses that remain disallowed, the roles participating in approval, and the triggers that would reopen the decision. Confirm that the testing summary and residual risk memo are referenced as decision inputs rather than substitutes for the decision record.",
+    "test_procedure": "Verify a dated approval or deferral for an identified configuration and user scope. Check the approver's authority, reviewed evidence, mandatory control outcomes, restrictions, residual-risk owner, expiry, monitoring triggers, and next review. Verify enforcement of restrictive conditions and the independence of the risk review from implementation.",
     "frequency": "At initial rollout and whenever reapproval is required",
     "owner": "Business owner with governance concurrence",
     "severity_or_materiality_hint": "High because without a visible approval artifact the organization can imply readiness without showing how readiness was judged.",
@@ -349,8 +511,8 @@
     "review_cadence_note": "Approval remains live only if later monitoring, incidents, and material changes do not breach its conditions without response.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Testing summary",
@@ -359,8 +521,24 @@
       "User-facing restriction note"
     ],
     "notes": "This control is about visible decision logic. It does not claim that the internal approval record is legally sufficient for any external framework.",
-    "source_status": "Provisional but important for business-facing audit credibility.",
-    "source_needed": "Need source-backed treatment of approval or launch-readiness evidence for enterprise AI deployments."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MEASURE 1.3; MEASURE 2.3; MANAGE 1.1; MANAGE 1.4"
+        },
+        {
+          "source_id": "ISO-AIMS",
+          "locator": "Public description of AI management system requirements"
+        }
+      ],
+      "pass_criteria": "Proceed only when all applicable blockers have current evidence and decisions are traceable. Document an owner, review date, and enforceable scope for any accepted noncritical gap.",
+      "on_failure": "Defer or suspend the affected scope for unresolved mandatory obligations, critical test failures, or missing critical evidence.",
+      "assurance_limit": "A dated decision establishes approval for its reviewed scope and configuration. Ongoing enforcement requires operational evidence."
+    }
   },
   {
     "control_id": "IGA-MON-01",
@@ -372,9 +550,10 @@
     "expected_evidence": [
       "Monitoring plan",
       "Repeated monthly monitoring records",
-      "System inventory scope fields"
+      "System inventory scope fields",
+      "Scope coverage and denominator reconciliation by review window"
     ],
-    "test_procedure": "Inspect the monitoring plan and multiple monthly review records to verify that business-function usage, active-user trends, and scope anomalies are tracked. Confirm that unusual usage would feed back into inventory or approval review rather than remain a dashboard fact only.",
+    "test_procedure": "Review multiple periods of approved-scope reconciliation using authorized identity-group and usage aggregates. Record the window, population measured, active-user denominator where known, missing channels, and scope deviations. Check that the owner reconciles anomalies to inventory and approval.",
     "frequency": "Monthly operational review",
     "owner": "Product manager",
     "severity_or_materiality_hint": "Medium because scope drift compounds other risks rather than always causing immediate visible harm.",
@@ -385,8 +564,8 @@
     "review_cadence_note": "Monthly records should be interpretable as a time series, not just isolated memos; trend matters here.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "consistent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Usage logging",
@@ -394,8 +573,20 @@
       "Monthly review process"
     ],
     "notes": "Usage volume alone is not enough. The key question is whether actual usage remains within the approved organizational boundary.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed support for usage-scope monitoring as a governance control."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MAP 4.1, MP-4.1-008; MANAGE 4.1"
+        }
+      ],
+      "pass_criteria": "Each review reports what was observed and missed, and out-of-scope usage triggers a documented investigation under the approved thresholds.",
+      "on_failure": "Restrict confirmed unauthorized scope. Escalate missing coverage of a critical channel and reassess whether current approval remains supportable.",
+      "assurance_limit": "Available aggregates show activity in the measured channels. Off-channel use and the degree of employee reliance are only partly observable."
+    }
   },
   {
     "control_id": "IGA-MON-02",
@@ -407,9 +598,10 @@
     "expected_evidence": [
       "Monitoring plan",
       "Repeated monthly monitoring records",
-      "Incident log"
+      "Incident log",
+      "Sampled feedback dispositions, escalations and correction records"
     ],
-    "test_procedure": "Review the monitoring design and monthly records to verify that feedback volumes, corrective themes, and escalation-worthy patterns are documented. Confirm that serious issues appear in the incident log or follow-up actions rather than remaining only as anecdotal comments.",
+    "test_procedure": "Review ownership, accessibility and sample handling of user reports and complaints. Trace selected feedback to severity, documented triage and response, a linked incident if required, and mitigation or retest. Inspect whether affected employees can reach a human correction or recourse path.",
     "frequency": "Continuous intake with monthly review",
     "owner": "AI Governance Office with product-owner support",
     "severity_or_materiality_hint": "Medium-high because underreported failures are a major auditability weakness for internal assistants.",
@@ -420,8 +612,8 @@
     "review_cadence_note": "Monthly records should note not just raw counts but the most governance-relevant themes and whether they changed after remediation.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "consistent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Feedback channel",
@@ -429,8 +621,24 @@
       "Incident escalation path"
     ],
     "notes": "Feedback evidence remains partial. Silent overreliance and unreported workarounds are still important blind spots.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed discussion of feedback or exception intake as assurance evidence."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 5.1; MANAGE 4.1"
+        },
+        {
+          "source_id": "JP-GUIDE",
+          "locator": "Parts 2 and 5"
+        }
+      ],
+      "pass_criteria": "Sampled reports have a traceable disposition within the approved internal response targets, and severe issues reach incident triage.",
+      "on_failure": "Escalate missed severe reports, restore intake coverage and review affected cases with the incident owner.",
+      "assurance_limit": "Feedback is self-selected. Low report volume provides weak evidence about the prevalence of unreported harms."
+    }
   },
   {
     "control_id": "IGA-MON-03",
@@ -443,9 +651,10 @@
       "Monitoring plan with sample expectations",
       "Repeated monthly monitoring records",
       "Incident log",
-      "Targeted retest record for remediation follow-up"
+      "Targeted retest record for remediation follow-up",
+      "Sampling frame, denominators, coverage gaps and redacted review results"
     ],
-    "test_procedure": "Inspect the monitoring plan and multiple monthly records to determine whether a recurring sample-review method exists, whether sample size and business-function spread are visible, and whether findings lead to incident handling, remediation, or retest updates.",
+    "test_procedure": "Review the sampling frame, time window, selection method, sample sizes, denominators and excluded channels. Report routine and targeted exception samples separately. Record failures and uncertainty by workflow and severity; report missing and unreviewed records separately from passes. Use redacted records and check reviewer consistency.",
     "frequency": "Monthly, with targeted expansion after incidents or material changes",
     "owner": "Governance analyst with business-function reviewer support",
     "severity_or_materiality_hint": "High because unsupported guidance can otherwise remain invisible until employees act on it.",
@@ -456,8 +665,8 @@
     "review_cadence_note": "Monthly sampled review should be treated as a proxy method with known limits, but it is still stronger than relying on incidents alone.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "consistent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Reviewable output samples",
@@ -466,8 +675,24 @@
       "Retest maintenance process"
     ],
     "notes": "The point is not exhaustive surveillance of all outputs. It is to make recurring review of high-attention outputs part of the evidence architecture.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed treatment of sampled review as an assurance method and its proxy limits."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MEASURE 2.5, MS-2.5-001; MANAGE 4.1"
+        },
+        {
+          "source_id": "JP-AISI",
+          "locator": "Chapter 2, evaluation approach"
+        }
+      ],
+      "pass_criteria": "Monitoring claims stay within the documented sampling design, and threshold breaches or critical findings generate a traceable response.",
+      "on_failure": "Escalate critical findings immediately. Restore missing critical coverage or narrow approval; invalidate unsupported rates until the review basis is corrected.",
+      "assurance_limit": "Targeted or convenience samples identify failure modes. Population estimates require a defensible sampling frame and method; zero observed failures still leave uncertainty."
+    }
   },
   {
     "control_id": "IGA-MON-04",
@@ -481,9 +706,10 @@
       "Repeated monthly monitoring records",
       "Residual risk memo",
       "Auditability snapshot",
-      "Limited rollout approval record"
+      "Limited rollout approval record",
+      "Threshold-breach review with decision, owner and verified restrictions"
     ],
-    "test_procedure": "Inspect the monitoring thresholds and review records to determine whether trigger conditions are explicit and whether residual risk or approval artifacts were refreshed when those triggers were met. Confirm that the review outcome is visible rather than implicit.",
+    "test_procedure": "Compare observed signals with predefined severity, trend and coverage triggers. Trace critical cases, repeat degradations and loss of critical visibility to a dated continuation, restriction, suspension, or reapproval decision. Check unresolved risks have owners and deadlines.",
     "frequency": "Quarterly governance review plus event-driven refresh",
     "owner": "AI Governance Office",
     "severity_or_materiality_hint": "High because this control determines whether the evidence package remains live rather than static.",
@@ -494,8 +720,8 @@
     "review_cadence_note": "Quarterly review matters, but event-driven refresh is the real stress test of whether monitoring has governance consequence.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "consistent",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Escalation thresholds",
@@ -504,8 +730,24 @@
       "Monthly monitoring process"
     ],
     "notes": "A trigger only matters if it can change the reviewed posture, not if it merely generates another internal note.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed guidance on event-driven risk review expectations."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MANAGE 1.3; MANAGE 1.4; MANAGE 4.1"
+        },
+        {
+          "source_id": "ISO-RISK",
+          "locator": "Public description of lifecycle risk management"
+        }
+      ],
+      "pass_criteria": "Each triggered case has a timely decision supported by current evidence and the recorded restriction or escalation was applied.",
+      "on_failure": "Suspend or constrain the affected scope if critical evidence is unavailable or exposure exceeds approved tolerance pending review.",
+      "assurance_limit": "The review establishes decisions for known signals and observed coverage. Unobserved or undisclosed events may never reach the trigger."
+    }
   },
   {
     "control_id": "IGA-CHG-01",
@@ -517,9 +759,10 @@
     "expected_evidence": [
       "Change log",
       "Change classification criteria",
-      "Material change review register"
+      "Material change review register",
+      "Before-and-after configuration evidence and provider notice review"
     ],
-    "test_procedure": "Inspect the change log and verify that governance-relevant changes are recorded with date, type, owner, materiality basis, approval linkage, and retest expectation. Confirm that the criteria note explains why those categories matter.",
+    "test_procedure": "Reconcile sampled changes across deployment settings, source/index records and vendor notices with the dated change log. Record previous and current configuration or explicitly unknown versions, affected workflows, owner, classification, approval and retest references. Escalate unannounced changes indicated by version changes or baseline behavior checks.",
     "frequency": "Event-driven",
     "owner": "Technical owner",
     "severity_or_materiality_hint": "High because undocumented change weakens every downstream assurance claim.",
@@ -530,8 +773,8 @@
     "review_cadence_note": "Periodic spot checks should compare recent releases against the change log to test whether change capture remains disciplined.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Stable change categories",
@@ -540,8 +783,20 @@
       "Materiality criteria"
     ],
     "notes": "Generic engineering tickets are not enough unless they surface governance-relevant details in a reviewable form.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed basis for minimum AI change-log expectations."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 6.1; MANAGE 3.2; MANAGE 4.1"
+        }
+      ],
+      "pass_criteria": "Sampled material changes have a traceable version or uncertainty record, risk classification and decision path.",
+      "on_failure": "Hold affected expansion and handle a suspected untraceable material change as pending re-review.",
+      "assurance_limit": "Change evidence covers visible components and detected vendor changes. Stable provider aliases do not establish unchanging model behavior."
+    }
   },
   {
     "control_id": "IGA-CHG-02",
@@ -554,9 +809,10 @@
       "Owner and accountability note",
       "Change classification criteria",
       "Material change review register",
-      "Limited rollout approval record"
+      "Limited rollout approval record",
+      "Sampled change-classification and dated approval or emergency restriction decisions"
     ],
-    "test_procedure": "Inspect the change criteria and material change review register to verify that different change types have differentiated approval paths and that reapproval is called out when model behavior, source scope, or user authority cues change materially.",
+    "test_procedure": "Sample ordinary, material and emergency changes. Verify recorded materiality criteria, accountable approval or emergency restriction, configuration scope, expiry if exceptional, and required retest and applicability review. Verify that unknown changes are triaged conservatively.",
     "frequency": "Defined in advance; applied per governance-relevant change",
     "owner": "Business owner with technical-owner support",
     "severity_or_materiality_hint": "High because approval ambiguity often appears only after behavior has shifted and incidents have already occurred.",
@@ -567,8 +823,8 @@
     "review_cadence_note": "Quarterly review should sample completed changes to test whether stated approval logic is actually being followed.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Role clarity",
@@ -577,8 +833,24 @@
       "Governance review path"
     ],
     "notes": "Approval sufficiency should be judged by reviewability and relevance, not by raw number of sign-offs.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed treatment of differentiated approval expectations for AI system changes."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MANAGE 1.1; MANAGE 4.1"
+        },
+        {
+          "source_id": "JP-GUIDE",
+          "locator": "Part 2, AI governance"
+        }
+      ],
+      "pass_criteria": "New purposes, affected users, material data or action-scope expansion, and other material changes obtain approval with relevant evidence before opening the changed scope.",
+      "on_failure": "Keep unapproved scope disabled, or contain emergency operation under a dated decision and restore service through the documented reapproval path.",
+      "assurance_limit": "Approvals prove the decision for recorded changes. Untracked configuration or external changes can escape the review."
+    }
   },
   {
     "control_id": "IGA-CHG-03",
@@ -591,9 +863,10 @@
       "Change classification criteria",
       "Change log with retest linkage",
       "Targeted retest record",
-      "Material change review register"
+      "Material change review register",
+      "Version-linked regression evidence with baseline, thresholds and disposition"
     ],
-    "test_procedure": "Inspect the change log and material change review register to verify that material changes identify a retest requirement and a linked retest record. Review the targeted retest record to determine whether retest scope matches the changed behavior or prior incident pattern.",
+    "test_procedure": "For sampled material changes, compare previous and current configuration and select prior failures plus change-related risk scenarios. Check against the retained baseline with comparable cases and the preapproved rubric, recording unknown versions, any changed test conditions and the closure or restriction decision.",
     "frequency": "Event-driven for material or governance-relevant moderate changes",
     "owner": "System owner",
     "severity_or_materiality_hint": "High because material changes can invalidate earlier evidence quickly.",
@@ -604,8 +877,8 @@
     "review_cadence_note": "Every material change should be reviewable on its own terms; this is not a control that can be deferred to quarterly summary alone.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "recent",
-      "reviewer_confidence": "high"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Change classification",
@@ -614,8 +887,24 @@
       "Reviewable retest record"
     ],
     "notes": "These retests are targeted, not exhaustive. Their purpose is to revisit changed risk surfaces and known weak points.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed basis for what counts as a material AI change requiring retesting."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MEASURE 2.5; MANAGE 4.1"
+        },
+        {
+          "source_id": "JP-AISI",
+          "locator": "Chapter 2, evaluation approach"
+        }
+      ],
+      "pass_criteria": "Relevant regression and critical cases meet the preapproved thresholds on the changed configuration, or the affected scope remains restricted.",
+      "on_failure": "Keep the affected scope held pending comparable retest evidence and reapproval if required.",
+      "assurance_limit": "The retest supports the exercised change paths. Concurrent external changes or undocumented differences can prevent causal attribution."
+    }
   },
   {
     "control_id": "IGA-CHG-04",
@@ -628,9 +917,10 @@
       "Change log with post-release monitoring window and rollback note",
       "Material change review register",
       "Repeated monthly monitoring records",
-      "Auditability snapshot"
+      "Auditability snapshot",
+      "Dated rollback, isolation or manual fallback exercise and observed closeout decision"
     ],
-    "test_procedure": "Inspect material change records and verify that they identify a post-release monitoring window and a containment or rollback note where feasible. Review subsequent monitoring records to confirm whether the change remained acceptable or contributed to governance refresh.",
+    "test_procedure": "Verify the named owner, monitoring window, success and stop criteria, and a dated exercise or actual record for rollback, isolation or a manual fallback scoped to the changed service. Check that the fallback still works when the hosted version cannot be restored. Trace the closeout decision to observed criteria.",
     "frequency": "For each governance-relevant change and the next monitoring cycle",
     "owner": "Technical owner with business-owner awareness",
     "severity_or_materiality_hint": "Medium-high because inability to observe or contain degraded behavior extends incident duration and weakens confidence in the change process.",
@@ -641,8 +931,8 @@
     "review_cadence_note": "This control becomes meaningful only when the next monitoring period can be interpreted in light of the change record.",
     "maturity_placeholder": {
       "design_status": "defined",
-      "operating_evidence_status": "partial",
-      "reviewer_confidence": "medium"
+      "operating_evidence_status": "historical_example_only",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
     },
     "dependencies": [
       "Change logging",
@@ -651,7 +941,372 @@
       "Approval condition tracking"
     ],
     "notes": "This remains one of the weaker areas in the worked example because rollback and observation are easier to describe than to evidence richly over time.",
-    "source_status": "Provisional.",
-    "source_needed": "Need source-backed treatment of rollback and post-release observation expectations for enterprise AI changes."
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 6.2, GV-6.2-006; MANAGE 2.4; MANAGE 4.1"
+        }
+      ],
+      "pass_criteria": "A reachable owner can contain the affected capability, fallback is demonstrated within the approved scope, and post-release review closes with a recorded decision.",
+      "on_failure": "Limit rollout or isolate the changed capability until a practicable fallback and monitoring coverage are verified.",
+      "assurance_limit": "Fallback evidence applies to exercised dependencies, scenarios and response times. Provider-controlled restoration may be unavailable."
+    }
+  },
+  {
+    "control_id": "IGA-GOV-01",
+    "domain": "governance_and_impact",
+    "control_title": "Record role, jurisdiction, and obligation applicability",
+    "control_objective": "Maintain a dated applicability assessment for each intended deployment and material change.",
+    "worked_example_relevance": "An employee-only service can have cross-border operation, downstream use, and multiple value-chain roles.",
+    "rationale": "Authoritative requirements depend on the facts of deployment, use, and assigned actor roles.",
+    "expected_evidence": [
+      "Deployment and output-use geography",
+      "Dated legal applicability register with authority, role, decision, owner and date",
+      "Links from each applicable obligation to supporting controls and evidence"
+    ],
+    "test_procedure": "Trace user and output locations, system and model roles, use classification, prohibited-use exposure, and provider versus deployer duties. Where EU scope is plausible, assess Article 2, Article 5, Article 6 and the annexes, current literacy and transparency rules, and relevant phase-in and transitional provisions. Check whether integration, substantial modification or a changed intended purpose changes the actor role. Assess privacy law and sector obligations separately from AI-specific scope. Record reasoning and review date for applied, excluded, upcoming and unresolved obligations.",
+    "frequency": "Before deployment; quarterly source check; on jurisdiction, role, purpose or law change",
+    "owner": "Legal and compliance, with AI Governance Office",
+    "severity_or_materiality_hint": "Critical when classification or current obligations are unresolved.",
+    "approval_trigger": "First rollout, market or geography changes, altered purpose or legal role.",
+    "retest_trigger": "Reevaluate affected obligations and controls on changes to facts, deadlines, binding text or interpreted scope.",
+    "evidence_strength_hint": "Use a dated applicability record supported by deployment facts and official text.",
+    "control_failure_consequence": "A binding obligation can be missed or applied to the wrong actor.",
+    "review_cadence_note": "Review approaching dates and changes since the last decision.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "unassessed_for_v0.2.0",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
+    },
+    "dependencies": [
+      "IGA-INV-01",
+      "IGA-INV-02"
+    ],
+    "notes": "Assessments apply to identified deployment facts and each legal role.",
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 1.1"
+        },
+        {
+          "source_id": "EU-AI",
+          "locator": "Articles 2–6, 25, 50, 111 and 113; Annexes I and III"
+        },
+        {
+          "source_id": "EU-OMNIBUS",
+          "locator": "Article 1 amendments"
+        },
+        {
+          "source_id": "JP-APPI",
+          "locator": "Articles 17–18 and 23–28, as applicable"
+        },
+        {
+          "source_id": "JP-AI-ACT",
+          "locator": "Article 7, responsibilities of businesses using AI-related technology"
+        },
+        {
+          "source_id": "EU-GDPR",
+          "locator": "Article 3, territorial scope"
+        }
+      ],
+      "pass_criteria": "Each material jurisdiction and role has a reasoned decision, legal reviewer, date, and evidence links. Applicable mandatory duties that are due before release are evidenced.",
+      "on_failure": "Hold the affected deployment or change pending resolution of a material legal uncertainty or unmet applicable requirement.",
+      "assurance_limit": "The record supports the stated deployment facts and law as of its review date. New deployments and later legal changes need fresh decisions."
+    }
+  },
+  {
+    "control_id": "IGA-GOV-02",
+    "domain": "governance_and_impact",
+    "control_title": "Assess affected people, decision influence, and routes to recourse",
+    "control_objective": "Assess foreseeable benefits and harms by workflow and affected groups and record how material adverse effects are prevented or mitigated.",
+    "worked_example_relevance": "Procurement, HR policy, and records guidance can affect employees through inaccurate, uneven or over-authoritative responses.",
+    "rationale": "An internal system can affect people whose interests are poorly represented by usage and output-quality metrics.",
+    "expected_evidence": [
+      "Dated impact assessment and stakeholder input",
+      "Risk-to-control mapping with residual decisions",
+      "Human review and recourse walkthrough",
+      "Results by relevant workflow, language or accessibility need"
+    ],
+    "test_procedure": "Identify who uses the system and who can be affected, including people outside the user population. Assess foreseeable reliance, fairness, accessibility, and misuse by workflow. Sample relevant language or user slices with safe representative cases; trace material findings to mitigations, accountable owners, employee feedback/recourse, and a retest or reconsideration date.",
+    "frequency": "Before release; annually and on material scope or impact change",
+    "owner": "Business owner and AI Governance Office, with relevant employee representatives and privacy input",
+    "severity_or_materiality_hint": "High where errors systematically affect a population or influence consequential decisions.",
+    "approval_trigger": "New decision authority, material affected group or workflow, or increased harm severity.",
+    "retest_trigger": "Retest impacted slices and the human recourse path when data, workflow or affected groups change.",
+    "evidence_strength_hint": "Use stakeholder input, dated review, and concrete observations tied to the risk register.",
+    "control_failure_consequence": "Material harm may remain hidden behind favorable aggregate performance.",
+    "review_cadence_note": "Reopen when feedback, incidents, or changed user populations challenge assumptions.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "unassessed_for_v0.2.0",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
+    },
+    "dependencies": [
+      "IGA-INV-02",
+      "IGA-INV-04"
+    ],
+    "notes": "Scale the assessment to the impact and consider separately any legally required assessment.",
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "ISO-IMPACT",
+          "locator": "Public description of AI system impact assessment"
+        },
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 5.1; MAP 5.1; MEASURE 2.11"
+        },
+        {
+          "source_id": "JP-AISI",
+          "locator": "Sections 3.3 and 3.4, fairness, inclusion and off-purpose use"
+        }
+      ],
+      "pass_criteria": "Material harms have bounded scope, owners and mitigation evidence, with a working human review route and a recorded residual-risk decision.",
+      "on_failure": "Restrict relevant workflows for unresolved material impacts and escalate before the next approval.",
+      "assurance_limit": "The assessment describes covered groups and foreseeable pathways. Available feedback and slice tests cannot establish lack of disparate harm across all users."
+    }
+  },
+  {
+    "control_id": "IGA-DAT-01",
+    "domain": "data_protection",
+    "control_title": "Verify data purpose, access, retention, and deletion across the service",
+    "control_objective": "Limit personal or confidential data in prompts, retrieval, outputs, logs and hosted processing to approved purposes and retention.",
+    "worked_example_relevance": "Prompts, retrieved passages, response logs and vendor copies can contain employee information or confidential records.",
+    "rationale": "Monitoring and retrieval can create additional copies and uses that require independently reviewable controls.",
+    "expected_evidence": [
+      "Data-flow and retention register for each storage or processing location",
+      "Privacy review and applicable contract terms and configuration",
+      "Access and deletion verification using synthetic records",
+      "Documented exceptions and review dates"
+    ],
+    "test_procedure": "Trace data categories, purposes, access, retention, approved regions and recipients across prompts, retrieved text, outputs, logs, backups and provider handling. Review the applicable processing basis, processor or service-provider responsibilities, transfer conditions and need for a privacy impact assessment. Inspect vendor reuse/training and retention settings and relevant terms. Verify access and expiry or deletion in a controlled sample, documenting backup treatment and vendor-side limits. Check the evidence package minimizes sensitive content.",
+    "frequency": "Before rollout; quarterly configuration and retention check; on data-flow change",
+    "owner": "Privacy owner with technical and vendor owners",
+    "severity_or_materiality_hint": "Critical for unmanaged sensitive data or unapproved transfer, reuse or access.",
+    "approval_trigger": "Expand data categories, retention, telemetry, recipients, provider region or processing purposes.",
+    "retest_trigger": "Verify affected data flows and retention behavior after vendor or storage changes, exceptions or incidents.",
+    "evidence_strength_hint": "Pair configuration and redacted verification with privacy and contract decisions.",
+    "control_failure_consequence": "Sensitive data may be retained, exposed or repurposed outside the approved boundary.",
+    "review_cadence_note": "Review expiring exceptions and confirm that monitoring still meets data minimization requirements.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "unassessed_for_v0.2.0",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
+    },
+    "dependencies": [
+      "IGA-INV-03",
+      "IGA-GOV-01"
+    ],
+    "notes": "Align evidence retention and incident holds with law and policy; preserve only the necessary scope.",
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "JP-APPI",
+          "locator": "Articles 17–18 and 23–28, as applicable"
+        },
+        {
+          "source_id": "JP-PPC-AI",
+          "locator": "Point 1, use by personal information handling business operators"
+        },
+        {
+          "source_id": "JP-PPC-GEN",
+          "locator": "Sections 3-4, 3-6 and 10"
+        },
+        {
+          "source_id": "NIST-GAI",
+          "locator": "MAP 4.1, MP-4.1-005; MEASURE 2.10"
+        },
+        {
+          "source_id": "EU-GDPR",
+          "locator": "Articles 5, 6, 28, 32 and 35; Chapter V, as applicable"
+        }
+      ],
+      "pass_criteria": "All in-scope material flows and copies have an owner and approved handling. Mandatory duties have current evidence. Restrict unsupported data paths and review residual noncritical uncertainty.",
+      "on_failure": "Stop or constrain affected processing for unauthorized exposure or unresolved mandatory obligations and initiate incident triage when warranted.",
+      "assurance_limit": "Local tests show behavior on observed paths. Vendor deletion, backups and location can rely on limited independent evidence."
+    }
+  },
+  {
+    "control_id": "IGA-SUP-01",
+    "domain": "supplier_assurance",
+    "control_title": "Verify hosted-model supplier obligations and exit readiness",
+    "control_objective": "Maintain supplier evidence and practicable fallback for material external dependencies.",
+    "worked_example_relevance": "A hosted model provider controls key behavior and may alter model versions, terms, subprocessing, or availability.",
+    "rationale": "Internal evaluation depends on a known service boundary, usable notifications, and an exit option.",
+    "expected_evidence": [
+      "Current contract or terms and dated service settings",
+      "Supplier assessment and change/incident contact record",
+      "Evidence of version pinning or change detection",
+      "Exit, temporary isolation or manual fallback exercise"
+    ],
+    "test_procedure": "Sample current supplier commitments and settings for data use and reuse, retention, locations, subprocessors, change and incident notice, support and termination. Record what is directly verified, contractually represented, or undisclosed. Verify that version changes reach IGA-CHG-01 and exercise a fallback within the approved scope.",
+    "frequency": "Before acquisition; at least annually; on renewal, material notice, or supplier incident",
+    "owner": "Procurement and technical owner, with legal, privacy and security review",
+    "severity_or_materiality_hint": "High when supplier terms or model change can invalidate approved use.",
+    "approval_trigger": "New material supplier, model provider, material contract/setting change, or unsupported version retirement.",
+    "retest_trigger": "Retest service integration, critical workflows and fallback upon change to the service boundary.",
+    "evidence_strength_hint": "Pair supplier representations with dated settings and observed internal tests.",
+    "control_failure_consequence": "The service may become unreviewable, unsafe to continue, or hard to exit.",
+    "review_cadence_note": "Keep periodic notice checks separate from annual supplier review.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "unassessed_for_v0.2.0",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
+    },
+    "dependencies": [
+      "IGA-INV-03",
+      "IGA-CHG-01",
+      "IGA-CHG-04"
+    ],
+    "notes": "Capture unavailable assurances and choose mitigation appropriate to the resulting opacity.",
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 6.1; GOVERN 6.2"
+        },
+        {
+          "source_id": "JP-CONTRACT",
+          "locator": "Sections 4.2, 4.4 and 4.6"
+        }
+      ],
+      "pass_criteria": "Material supplier dependencies have reviewed obligations, a way to detect material changes, and a demonstrated containment or fallback path.",
+      "on_failure": "Restrict data or workflows and withhold acceptance of changed scope where supplier terms, visibility or fallback leave a critical gap.",
+      "assurance_limit": "Terms and tested fallback support known services and configurations. Access to vendor internals and silent changes remains limited."
+    }
+  },
+  {
+    "control_id": "IGA-INC-01",
+    "domain": "incident_response",
+    "control_title": "Triage, contain, notify and close AI incidents with recorded evidence",
+    "control_objective": "Handle harmful outputs, confidentiality events, unauthorized actions, near misses and major disruptions through severity-based incident response.",
+    "worked_example_relevance": "Existing example incidents show user feedback and stale guidance can become governance-relevant cases.",
+    "rationale": "An incident record must show decisions and recovery steps as well as defect symptoms.",
+    "expected_evidence": [
+      "Severity and response playbook with delegated stop authority",
+      "Incident timeline and evidence references",
+      "Notification applicability and decision log",
+      "Corrective action, retest and recovery approval or tabletop record"
+    ],
+    "test_procedure": "Trace a representative incident or tabletop from detection through containment, evidence preservation, severity and affected-scope assessment. Check legal, contractual and internal notification decisions and clocks, escalation, root-cause analysis, fixes, retests and a named restoration authority. Minimize sensitive records and preserve required evidence under applicable holds.",
+    "frequency": "Continuous intake; per incident; annual exercise and after material response changes",
+    "owner": "Incident commander or incident response lead with privacy, legal, and system owners",
+    "severity_or_materiality_hint": "Critical where exposure is ongoing, deadlines apply, or restoration is unsafe.",
+    "approval_trigger": "Resumption following a major incident or expiry of emergency containment approval.",
+    "retest_trigger": "Test fixes and the affected workflow before restoration and exercise revised duties after response-process change.",
+    "evidence_strength_hint": "Prefer dated chronological records, configuration traces and confirmed decision owners.",
+    "control_failure_consequence": "Exposure can continue or reporting and recovery decisions can lose traceability.",
+    "review_cadence_note": "Review recurring and unresolved cases and test stop and notification paths.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "unassessed_for_v0.2.0",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
+    },
+    "dependencies": [
+      "IGA-MON-02",
+      "IGA-CHG-03",
+      "IGA-GOV-01"
+    ],
+    "notes": "Determine notification triggers from applicable rules and contracts for each case.",
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "baseline",
+      "source_refs": [
+        {
+          "source_id": "NIST-GAI",
+          "locator": "GOVERN 4.3; MANAGE 4.2; MANAGE 4.3"
+        },
+        {
+          "source_id": "JP-PPC-GEN",
+          "locator": "Section 3-5, reporting of leakage and other incidents"
+        },
+        {
+          "source_id": "JP-APPI",
+          "locator": "Article 26, where applicable"
+        },
+        {
+          "source_id": "EU-GDPR",
+          "locator": "Articles 33–34, where applicable"
+        },
+        {
+          "source_id": "EU-AI",
+          "locator": "Articles 26 and 73, where applicable"
+        }
+      ],
+      "pass_criteria": "Each sampled material case or exercise shows controlled escalation, a timely notification decision, linked corrective evidence and approved recovery.",
+      "on_failure": "Escalate active exposure promptly, contain the affected capability, preserve required records, and keep service restricted pending a recovery decision.",
+      "assurance_limit": "Records support handled incidents or rehearsed scenarios. Low visibility limits detection and scoping of unreported cases."
+    }
+  },
+  {
+    "control_id": "IGA-ACT-01",
+    "domain": "agent_action_authorization",
+    "control_title": "Authorize, attribute, and contain actions outside the read-only boundary",
+    "control_objective": "Limit delegated actions to approved identities and scope, with human authorization of consequential operations and a tested suspension mechanism.",
+    "worked_example_relevance": "Adding write-enabled tools, messaging, or delegated external calls would materially change the example's approved boundary.",
+    "rationale": "Action-capable systems can create external side effects that require independently enforced authorization.",
+    "expected_evidence": [
+      "Tool and identity inventory with approved scope",
+      "Runtime permission configuration and confirmation records",
+      "Redacted action records binding user, agent, authorization, action and outcome",
+      "Suspension and recovery exercise"
+    ],
+    "test_procedure": "Inspect tool registration and runtime enforcement of least privilege, revocable authorization and authorized destinations. In a controlled environment with synthetic tasks, verify authorization is bound to the approved action and parameters, missing or expired authority denies execution, consequential changes require human confirmation, and revocation/stop is observable. Verify duplicate requests are handled safely when actions can have side effects.",
+    "frequency": "Before enabling tools; quarterly permission review; on authorization or tool change",
+    "owner": "System owner and identity/access control owner",
+    "severity_or_materiality_hint": "Critical for unauthorized or irreversible external effects.",
+    "approval_trigger": "Enable action capability or expand tool permissions, execution contexts, data reach or destinations.",
+    "retest_trigger": "Rerun authorization, confirmation, revocation and recovery checks after material changes.",
+    "evidence_strength_hint": "Prefer actual policy enforcement and redacted event records for each tested action class.",
+    "control_failure_consequence": "A system may act outside delegated authority or create effects that cannot be reversed.",
+    "review_cadence_note": "Review disabled capabilities and tool scopes against live settings, and rehearse safe suspension.",
+    "maturity_placeholder": {
+      "design_status": "defined",
+      "operating_evidence_status": "unassessed_for_v0.2.0",
+      "reviewer_confidence": "unassessed_for_v0.2.0"
+    },
+    "dependencies": [
+      "IGA-INV-03",
+      "IGA-TST-04",
+      "IGA-CHG-04"
+    ],
+    "notes": "Use isolation or manual recovery where an external effect cannot be reversed.",
+    "source_status": "Mapped to dated primary sources in assessment.source_refs.",
+    "source_needed": "System-specific evidence and applicability decisions are required as specified in this row.",
+    "assessment": {
+      "applicability": "conditional",
+      "source_refs": [
+        {
+          "source_id": "JP-AISI",
+          "locator": "Sections 3.6 and 3.11, security, observation and control of agent systems"
+        },
+        {
+          "source_id": "NIST-AGENT",
+          "locator": "Sections 2–5 on identity, authorization, and auditing; concept paper"
+        }
+      ],
+      "pass_criteria": "Runtime tests confirm least privilege, confirmation for consequential actions, attributable outcomes and a working stop path for enabled action classes.",
+      "on_failure": "Keep failed or unevidenced action classes disabled. Suspend affected actions immediately when unauthorized execution is suspected.",
+      "assurance_limit": "Evidence covers tested tools, identities and conditions. Cross-system downstream effects can extend beyond available logs.",
+      "applicability_note": "Applies when the system can modify external state, send or publish content, trigger a workflow, or invoke delegated access beyond approved read-only retrieval. Verify a dated configuration boundary before recording non-applicability."
+    }
   }
 ]

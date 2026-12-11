@@ -4,6 +4,8 @@
 - `system_id`: `SYS-IGA-001`
 - `snapshot_date`: `2026-08-31`
 
+This is the historical Profile B snapshot. Use the [traceability table](control_to_evidence_traceability.csv) to identify evidence and coverage gaps for review under v0.2.0.
+
 ## What Is Currently Well Supported
 
 - the system is identifiable in inventory and has named owners

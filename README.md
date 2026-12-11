@@ -1,8 +1,10 @@
-# AI Audit Control Matrix 1.0 (v0.1)
+# AI Audit Control Matrix v0.2.0
 
 日本語版: [README.ja.md](README.ja.md)
 
 A bounded AI auditability architecture for low-observability environments.
+
+The v0.2.0 matrix reflects sources reviewed as of 2026-12-12. Its 24 controls connect evidence and acceptance criteria to concrete decisions about rollout, restriction, retest and recovery.
 
 This repository presents Representative Work 1 from the broader `AI Auditability Architect` project as a standalone public release. It is designed for readers who need a serious, inspectable account of how AI auditability can be structured when organizations do not start with rich telemetry, full control instrumentation, or mature AI governance infrastructure.
 
@@ -15,20 +17,18 @@ What you will find here is a compact architecture with four linked layers:
 1. an auditability thesis
 2. a reference control architecture
 3. bounded implementation profiles under different observability conditions
-4. a real `Profile B` worked example for an internal employee-facing generative AI assistant
+4. a `Profile B` worked example for a hypothetical internal employee-facing generative AI assistant
 
 `Profile B` is the low-observability implementation mode in this release. It is valid, bounded, and useful. It is not presented as a deficient imitation of a richer package. Its role is to show how serious review structures can still exist when evidence is mixed, monitoring is sampled, and assurance ceilings must remain explicit.
 
-This v0.1 release does not claim to be a complete AI audit standard, a full legal or regulatory crosswalk, a fully built higher-observability package, or a basis for strong assurance claims beyond what the evidence supports. It is a disciplined public release for readers who want a practical and method-aware starting point for AI auditability work in constrained real-world settings.
-
 ## Where To Start
 
-1. [`docs/representative_work_1_overview.md`](docs/representative_work_1_overview.md)
-2. [`architecture/auditability_thesis.md`](architecture/auditability_thesis.md)
-3. [`profiles/implementation_profiles.md`](profiles/implementation_profiles.md)
-4. [`artifacts/control_matrix_architecture.md`](artifacts/control_matrix_architecture.md)
-5. [`releases/v0.1.0.md`](releases/v0.1.0.md)
-6. [`worked-example/internal-genai-assistant/README.md`](worked-example/internal-genai-assistant/README.md)
+1. [v0.2.0 release notes](releases/v0.2.0.md)
+2. [Structured control matrix](artifacts/internal_genai_assistant_priority_controls.json)
+3. [Control architecture and review method](artifacts/control_matrix_architecture.md)
+4. [Primary sources and applicability checks](docs/control_sources.md)
+5. [Profile B worked example and evidence](worked-example/internal-genai-assistant/README.md)
+6. [Auditability thesis](architecture/auditability_thesis.md) and [implementation profiles](profiles/implementation_profiles.md)
 
 ## Who This Is For
 
@@ -60,9 +60,10 @@ This repository includes:
 - [`CITATION.cff`](CITATION.cff)
 - [`.zenodo.json`](.zenodo.json)
 - [`CHANGELOG.md`](CHANGELOG.md)
+- [`releases/v0.2.0.md`](releases/v0.2.0.md)
 - [`releases/v0.1.0.md`](releases/v0.1.0.md)
 - [`releases/zenodo_description_v0_1_0.md`](releases/zenodo_description_v0_1_0.md)
 
 ## Scope Discipline
 
-This is a v0.1 release surface, not a complete AI audit standard. It is intentionally compact so that an external reader can understand the contribution, the evidence model, the implementation profile logic, and the worked example without wading through the broader development scaffolding.
+The matrix covers priority controls for an internal, employee-facing generative AI assistant. Formal legal and standards assessments require deployment-specific applicability decisions and the full authoritative requirements.

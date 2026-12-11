@@ -1,8 +1,10 @@
-# AI Audit Control Matrix 1.0 (v0.1)
+# AI Audit Control Matrix v0.2.0
 
 English: [README.md](README.md)
 
 可観測性が十分でない環境を前提とした、AIの監査可能性に関する限定付きアーキテクチャです。
+
+2026年12月12日（日本時間）を基準に、既存の18統制を改訂し、24統制に拡充しました。各統制に根拠資料、合格基準、不合格・証拠不足時の対応、保証の限界を記載しています。
 
 本リポジトリは、より大きな `AI Auditability Architect` プロジェクトのうち、Representative Work 1 を独立した公開版として切り出したものです。AIの運用に関して、十分なテレメトリ、統制としての計装、または成熟したAIガバナンス基盤が最初から整っていない組織を前提に、「どのように監査可能性を設計し、点検可能な形に落とし込むか」を真面目に検討したい読者を対象としています。
 
@@ -19,16 +21,27 @@ English: [README.md](README.md)
 
 本公開版における `Profile B` は、可観測性が低い環境向けの実装モードです。これは有効で、適用範囲が明確であり、実務上も有用な位置づけです。より観測可能性の高いパッケージの劣化版として示しているのではありません。監査証拠が混在し、モニタリングがサンプルベースとなり、保証の上限を明示せざるを得ない状況でも、規律あるレビューの枠組みを構築できることを示すためのものです。
 
-この v0.1 公開版は、完全なAI監査基準、法令・規制要件との網羅的な対応表、より高い可観測性を前提とした完成版パッケージ、または監査証拠が裏づける範囲を超える強い保証主張を提供するものではありません。現実の制約下でAIの監査可能性を検討するための、実務的で方法論を意識した出発点として整えた公開版です。
+## v0.2.0で追加した統制
+
+| 統制ID | 確認する事項 |
+| --- | --- |
+| `IGA-GOV-01` | 法域・法的役割・規制要件の適用判定 |
+| `IGA-GOV-02` | 影響を受ける人、公平性、人による確認と救済経路 |
+| `IGA-DAT-01` | 個人・機密データの利用目的、アクセス、保存、削除、委託先での取扱い |
+| `IGA-SUP-01` | 委託先の契約、変更の把握、サービス停止時の代替手段と移行 |
+| `IGA-INC-01` | インシデントの優先度判定、封じ込め、通知要否、復旧承認 |
+| `IGA-ACT-01` | 読み取り範囲を超える操作に対する権限、承認、追跡、停止 |
+
+架空の社内アシスタントを題材にした既存の事例資料を、今回の基準でレビューする際の出発点として使えます。追加した6統制について、事例資料が裏づける範囲と証拠の不足をトレーサビリティ表に記録しました。
 
 ## 読み始める順番
 
-1. [`docs/representative_work_1_overview.md`](docs/representative_work_1_overview.md)
-2. [`architecture/auditability_thesis.md`](architecture/auditability_thesis.md)
-3. [`profiles/implementation_profiles.md`](profiles/implementation_profiles.md)
-4. [`artifacts/control_matrix_architecture.md`](artifacts/control_matrix_architecture.md)
-5. [`releases/v0.1.0.md`](releases/v0.1.0.md)
-6. [`worked-example/internal-genai-assistant/README.md`](worked-example/internal-genai-assistant/README.md)
+1. [v0.2.0 リリースノート](releases/v0.2.0.md)
+2. [統制マトリクス（JSON）](artifacts/internal_genai_assistant_priority_controls.json)
+3. [統制の設計とレビュー手順](artifacts/control_matrix_architecture.md)
+4. [一次資料一覧と適用判定の要点](docs/control_sources.md)
+5. [Profile B 実装事例と証拠](worked-example/internal-genai-assistant/README.md)
+6. [監査可能性の基本命題](architecture/auditability_thesis.md)と[実装プロファイル](profiles/implementation_profiles.md)
 
 ## 想定読者
 
@@ -60,9 +73,10 @@ English: [README.md](README.md)
 - [`CITATION.cff`](CITATION.cff)
 - [`.zenodo.json`](.zenodo.json)
 - [`CHANGELOG.md`](CHANGELOG.md)
+- [`releases/v0.2.0.md`](releases/v0.2.0.md)
 - [`releases/v0.1.0.md`](releases/v0.1.0.md)
 - [`releases/zenodo_description_v0_1_0.md`](releases/zenodo_description_v0_1_0.md)
 
 ## スコープ管理
 
-これは v0.1 の公開面であり、完全なAI監査基準ではありません。外部の読者が、より広い開発用の足場に立ち入らずとも、本リポジトリの貢献、監査証拠モデル、実装プロファイルの考え方、ワークド・エグザンプルを把握できるよう、意図的にコンパクトにまとめています。
+対象は社内向け生成AIアシスタントの優先統制です。実環境の法令適用や規格適合は、導入先の事実関係と該当する要求事項の全文に照らして評価します。

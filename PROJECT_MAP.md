@@ -42,7 +42,9 @@ This repository is organized as a compact public release for Representative Work
 - `artifacts/v0_1_release_note.md`
   Claims, support, and limits for Representative Work 1.
 - `artifacts/internal_genai_assistant_priority_controls.json`
-  Structured priority control set for the worked example.
+  Current structured set of 24 priority controls with test criteria, failure responses and assurance limits.
+- `docs/control_sources.md`
+  Dated source register, legal applicability checks and references used by the matrix.
 
 ## Worked Example Layer
 
@@ -67,6 +69,8 @@ This repository is organized as a compact public release for Representative Work
   Provenance and adaptation note from the broader AI Auditability Architect project.
 - `releases/v0.1.0.md`
   Public release summary for the first curated version.
+- `releases/v0.2.0.md`
+  Current release summary and adoption steps.
 
 ## Lightweight Structured Support
 

@@ -1,6 +1,6 @@
 # Representative Work 1 Overview
 
-`AI Audit Control Matrix 1.0 (v0.1)` is a bounded release for AI auditability work in environments where observability is incomplete.
+`AI Audit Control Matrix v0.2.0` is a bounded release for AI auditability work in environments where observability is incomplete.
 
 ## Central Claim
 
@@ -28,10 +28,10 @@ External readers who want the shortest path through the release should read:
 1. `architecture/auditability_thesis.md`
 2. `profiles/implementation_profiles.md`
 3. `artifacts/control_matrix_architecture.md`
-4. `artifacts/v0_1_release_note.md`
+4. [v0.2.0 release notes](../releases/v0.2.0.md) and [source register](control_sources.md)
 5. `worked-example/internal-genai-assistant/README.md`
 6. `worked-example/internal-genai-assistant/control_to_evidence_traceability.csv`
 
 ## Release Boundary
 
-This repository is a curated public artifact. It is not the full development environment, not a finished general theory of AI audit, and not a complete standards crosswalk. It is a disciplined v0.1 release surface for Representative Work 1.
+The current release covers priority controls and evidence for internal generative AI assistants. It provides references to relevant sources and a method for determining applicability in a particular deployment.

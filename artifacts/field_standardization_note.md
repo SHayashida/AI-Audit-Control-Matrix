@@ -1,8 +1,23 @@
 # Field Standardization Note
 
-This note records which strengthened worked-example control fields should migrate into the broader control-matrix architecture.
+This note records the v0.1 field set and the v0.2 addition used in the [structured matrix](internal_genai_assistant_priority_controls.json).
 
-## Keep These Fields
+## Assessment fields in v0.2
+
+Each v0.2 entry includes an `assessment` object. The [entry schema](../schemas/worked_example_control_entry.schema.json) also accepts legacy entries without that object.
+
+| Field | Review use |
+| --- | --- |
+| `applicability` | `baseline` for the scoped internal assistant or `conditional` for a control triggered by a stated capability. This field describes control design. Determine legal applicability separately. |
+| `applicability_note` | Required for conditional controls. Records the trigger and the evidence needed to confirm applicability. |
+| `source_refs` | Source ID and locator for each reference used in the control design. Resolve status and version in the [source register](../docs/control_sources.md). |
+| `pass_criteria` | Conditions for a supported pass using deployment-specific evidence. |
+| `on_failure` | Response when a criterion fails or critical evidence is missing. Read with approval and retest triggers. |
+| `assurance_limit` | What remains uncertain after testing in the stated scope. |
+
+`source_status`, `source_needed` and `maturity_placeholder` remain in the entry shape for existing consumers. Read the source mapping from `assessment.source_refs` and review actual evidence through a dated assessment. The placeholders describe the historical example and current assessment status.
+
+## Fields established in v0.1
 
 - `control_id`
 - `domain`
@@ -20,7 +35,7 @@ This note records which strengthened worked-example control fields should migrat
 
 These remain core because they define the minimum control/evidence/test structure.
 
-## Add These Architecture-Level Fields
+## Architecture-level fields established in v0.1
 
 - `approval_trigger`
   Reason: makes rollout and reapproval logic visible rather than implied.
@@ -33,7 +48,7 @@ These remain core because they define the minimum control/evidence/test structur
 - `review_cadence_note`
   Reason: distinguishes simple frequency from how review should actually be interpreted.
 
-## Defer For Now
+## Fields deferred in v0.1
 
 - `observability_note`
 - `assurance_limit_note`
